@@ -33,6 +33,9 @@
   .stage-1920 {
     position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
     transform-origin: 0 0; font-size: 19.2px; overflow: hidden;
+    /* own compositor layer: OBS/CEF repaints (LIVE pulse, clock) must
+       never re-rasterise the whole scaled stage — that shimmers/blinks */
+    will-change: transform;
   }
   .ov-content { position: absolute; inset: 0; perspective: 120em; }
   /* Exiting graphics live here briefly so they can fade/slide/flip OUT
@@ -57,7 +60,7 @@
     padding: .1em .6em; letter-spacing: .14em; flex: none;
     clip-path: polygon(.45em 0, 100% 0, calc(100% - .45em) 100%, 0 100%);
   }
-  .live-badge i { width: .5em; height: .5em; border-radius: 50%; background: #fff; animation: pulse 1.1s ease-in-out infinite; }
+  .live-badge i { width: .5em; height: .5em; border-radius: 50%; background: #fff; animation: pulse 1.1s ease-in-out infinite; will-change: opacity; }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
 
   /* ============ CRICKET SCOREBUG (screenshot style) ============ */
@@ -5845,6 +5848,11 @@
       if (!newEl.hasAttribute(attr.name)) {
         /* keep the centre-segment transition duration across data morphs */
         if (attr.name === "style" && attr.value.indexOf("--centre-dur") >= 0) continue;
+        /* keep entry-animation bookkeeping (unit key / mode / origin):
+           stripping it on the first data morph is a needless style
+           write on the OBS surface */
+        if (attr.name === "data-unit-key" || attr.name === "data-anim-mode") continue;
+        if (attr.name === "style" && attr.value.indexOf("transform-origin") >= 0) continue;
         oldEl.removeAttribute(attr.name);
       }
     }
@@ -5917,8 +5925,13 @@
     ["soft", "slide", "flip"].forEach(function (m) {
       stage.classList.toggle("anim-" + m, m === mode);
     });
-    stage.setAttribute("data-anim-mode", mode);
-    stage.setAttribute("data-anim-speed", state.animSpeed || "normal");
+    /* write only on real change — same-value attribute writes still
+       invalidate style/paint on the OBS surface */
+    if (stage.getAttribute("data-anim-mode") !== mode)
+      stage.setAttribute("data-anim-mode", mode);
+    var spd = state.animSpeed || "normal";
+    if (stage.getAttribute("data-anim-speed") !== spd)
+      stage.setAttribute("data-anim-speed", spd);
   }
   function unitKeyFor(el) {
     if (el.classList.contains("gfx-place"))
@@ -6067,10 +6080,19 @@
     if (!viewport || !stage) return;
     var w = viewport.clientWidth, h = viewport.clientHeight;
     if (!w || !h) return;
+    var fs = 19.2 * Math.max(0.7, Math.min(1.1, num(state.scale) || 1));
+    /* No-flicker: refit ONLY when the viewport really changed (>1px)
+       or the user's scale changed. Rewriting the same transform on
+       every poll/resize tick makes the OBS surface repaint and the
+       overlay tremble/blink even though nothing moved. */
+    var last = stage._fit;
+    if (last && Math.abs(w - last.w) <= 1 && Math.abs(h - last.h) <= 1 &&
+        fs === last.fs) return;
     var sc = Math.min(w / 1920, h / 1080) * 0.95;
     stage.style.transform = "translate(" + ((w - 1920 * sc) / 2) + "px," +
       ((h - 1080 * sc) / 2) + "px) scale(" + sc + ")";
-    stage.style.fontSize = (19.2 * Math.max(0.7, Math.min(1.1, num(state.scale) || 1))) + "px";
+    stage.style.fontSize = fs + "px";
+    stage._fit = { w: w, h: h, fs: fs };
   }
 
   /* ---------- centre-segment event controller ----------
@@ -6232,6 +6254,19 @@
   }
   var syncTimer = null, statusCb = null;
   var syncInFlight = false, syncPending = false;
+  /* Content key of a state object WITHOUT updatedAt. Both ends compare
+     it so an unchanged state is never re-sent by Control and never
+     re-rendered by the OBS overlay — re-sending/re-rendering the same
+     frame is what made the overlay blink/tremble ("tip tip"). */
+  function stateContentKey(obj) {
+    if (!obj || typeof obj !== "object") return "";
+    var copy = {};
+    Object.keys(obj).forEach(function (k) {
+      if (k !== "updatedAt") copy[k] = obj[k];
+    });
+    try { return JSON.stringify(copy); } catch (e) { return ""; }
+  }
+  var lastSentKey = "";
   function pushSync() {
     if (syncInFlight) { syncPending = true; return; }
     syncInFlight = true;
@@ -6242,6 +6277,7 @@
       if (!r.ok) return throwHttp(r);
       if (statusCb) statusCb("live", "Firebase Live — OBS আপডেট হচ্ছে");
     }).catch(function (e) {
+      lastSentKey = ""; /* failed write: next sync() must retry, not skip */
       if (statusCb) statusCb("error", "Firebase-এ পাঠানো যাচ্ছে না — " + e.message);
     }).then(function () {
       syncInFlight = false;
@@ -6250,6 +6286,9 @@
   }
   function sync() {
     rememberRoom();
+    var key = stateContentKey(state);
+    if (key && key === lastSentKey) return; /* nothing changed: send nothing */
+    lastSentKey = key;
     state.updatedAt = Date.now();
     clearTimeout(syncTimer);
     syncTimer = setTimeout(function () {
@@ -6271,8 +6310,8 @@
     var content = document.getElementById("overlayContent");
     var viewport = document.getElementById("overlayViewport");
     var stage = document.getElementById("overlayStage1920");
-    var lastUpdated = -1, hasData = false, duckOffTimer = null, neededOffTimer = null,
-        milestoneOffTimer = null;
+    var lastUpdated = -1, lastAdoptedKey = null, hasData = false,
+        duckOffTimer = null, neededOffTimer = null, milestoneOffTimer = null;
 
     function renderOverlay() {
       fitStage(viewport, stage);
@@ -6304,30 +6343,45 @@
     }
     function adopt(data) {
       if (!data || typeof data !== "object") return;
-      if (data.updatedAt === lastUpdated) return;
+      if (data.updatedAt === lastUpdated && hasData) return;
+      /* Same content under a newer updatedAt (Control re-sent, another
+         device connected, auto-off timer fired): skip ENTIRELY — no
+         state replace, no render, no animation replay, no blink. */
+      var key = stateContentKey(data);
+      if (hasData && key && key === lastAdoptedKey) {
+        lastUpdated = data.updatedAt;
+        return;
+      }
       lastUpdated = data.updatedAt;
+      lastAdoptedKey = key;
       state = isOldDemoState(data) ? defaultState() : deepMerge(defaultState(), clone(data));
       normalizeState();
       hasData = true;
       renderOverlay();
     }
-    window.addEventListener("resize", renderOverlay);
-    window.addEventListener("orientationchange", renderOverlay);
-    if (window.visualViewport) window.visualViewport.addEventListener("resize", renderOverlay);
+    /* Resize = refit only. Re-rendering graphics on resize events
+       (OBS/CEF fires them in bursts) replays nothing but still forces
+       repaint work on the transparent surface. fitStage itself
+       no-ops unless the size really changed by >1px. */
+    var refitOnly = function () { fitStage(viewport, stage); };
+    window.addEventListener("resize", refitOnly);
+    window.addEventListener("orientationchange", refitOnly);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", refitOnly);
     /* OBS can resize the Browser Source without a window resize event
        reaching the page — watch the viewport size and refit the stage
-       the moment it changes, so the scorebug can never sit clipped. */
-    var lastFitW = 0, lastFitH = 0;
-    setInterval(function () {
-      var w = viewport.clientWidth, h = viewport.clientHeight;
-      if (w && h && (w !== lastFitW || h !== lastFitH)) {
-        lastFitW = w; lastFitH = h;
-        fitStage(viewport, stage);
-      }
-    }, 400);
+       the moment it changes, so the scorebug can never sit clipped.
+       fitStage no-ops when nothing really changed, so this watch
+       never repaints a stable overlay. */
+    setInterval(refitOnly, 400);
     var fbOverlaySig = "";
     setInterval(function () {
-      document.querySelectorAll("[data-clock]").forEach(function (el) { el.textContent = fmtFootballClock(clockSeconds()); });
+      /* Clock text in place, ONLY when the displayed second changes,
+         and only inside the overlay (never the hidden control DOM).
+         Rewriting textContent 4x/sec forced constant repaints. */
+      var clockText = fmtFootballClock(clockSeconds());
+      content.querySelectorAll("[data-clock]").forEach(function (el) {
+        if (el.textContent !== clockText) el.textContent = clockText;
+      });
       /* Auto HT/FT + GOAL phase/auto-off on OBS even if Control is closed */
       if (hasData && state.sport !== "cricket") {
         var sig = fbEffectivePeriod() + "|" + fbEffectiveGraphic() + "|" + fbGoalPhase();
@@ -10584,8 +10638,9 @@
      and GOAL card auto-off. Runs on the control tick. */
   var fbTickSig = "";
   function footballTick() {
+    var clockText = fmtFootballClock(clockSeconds());
     document.querySelectorAll("[data-clock]").forEach(function (el) {
-      el.textContent = fmtFootballClock(clockSeconds());
+      if (el.textContent !== clockText) el.textContent = clockText;
     });
     if (state.sport !== "football") return;
     var f = state.football;
@@ -12326,6 +12381,7 @@
     if (!/^https:\/\//i.test(url)) { setStatus("error", "Database URL অবশ্যই https:// দিয়ে শুরু হতে হবে"); return; }
     if (!/^[A-Za-z0-9_-]{6,64}$/.test(rm)) { setStatus("error", "Room Code ৬-৬৪ অক্ষরের হতে হবে (শুধু ইংরেজি অক্ষর, সংখ্যা, - _)"); return; }
     dbUrl = url; room = rm;
+    lastSentKey = ""; /* new destination: state must be sent even if unchanged */
     rememberRoom();
     updateLinks();
     setStatus("connecting", "Firebase-এ Connect হচ্ছে…");
@@ -12358,6 +12414,7 @@
   $("connectBtn").addEventListener("click", connect);
   $("demoBtn").addEventListener("click", function () {
     dbUrl = ""; dbInput.value = "";
+    lastSentKey = "";
     room = roomInput.value.trim() || room;
     $("okMsg").classList.remove("show");
     updateLinks();
@@ -12367,6 +12424,7 @@
   });
   $("newRoomBtn").addEventListener("click", function () {
     room = genRoom(); roomInput.value = room;
+    lastSentKey = "";
     rememberRoom();
     updateLinks();
     if (!dbUrl) { loadDemo(); sync(); }

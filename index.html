@@ -3976,6 +3976,37 @@
   function validLogo(v) {
     return typeof v === "string" && (/^data:image\//i.test(v) || /^https:\/\//i.test(v));
   }
+  /* Uploaded logos/photos live inside the synced state, so every data
+     URI must stay small or each score tap re-uploads megabytes.
+     WebP first (keeps logo transparency, far smaller than PNG),
+     PNG/JPEG fallback where WebP encode is unavailable, shrinking
+     256 -> 96px until under the character cap. square = centre-crop
+     (photos), otherwise contain-fit on transparency (logos). */
+  function shrinkImage(img, opts) {
+    opts = opts || {};
+    var maxChars = opts.maxChars || 140000, best = "";
+    var sizes = [256, 192, 160, 128, 96];
+    for (var i = 0; i < sizes.length; i++) {
+      var size = sizes[i], canvas = document.createElement("canvas");
+      canvas.width = size; canvas.height = size;
+      var ctx = canvas.getContext("2d");
+      if (opts.square) {
+        var side = Math.min(img.naturalWidth, img.naturalHeight);
+        ctx.drawImage(img, (img.naturalWidth - side) / 2,
+          (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+      } else {
+        var scale = Math.min(size / img.naturalWidth, size / img.naturalHeight);
+        var w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+      }
+      var url = canvas.toDataURL("image/webp", 0.9);
+      if (!/^data:image\/webp/i.test(url))
+        url = canvas.toDataURL(opts.alpha ? "image/png" : "image/jpeg", 0.85);
+      best = url;
+      if (url.length <= maxChars) break;
+    }
+    return best;
+  }
   function logoSrc() { return validLogo(state.brandLogo) ? state.brandLogo : DEFAULT_LOGO; }
   function brandName() {
     var b = String(C().brand || "").trim();
@@ -6081,6 +6112,80 @@
     };
   }
 
+  /* ---------- Firebase RTDB wire format ----------
+     RTDB keys cannot be empty or contain . $ # [ ] / or control
+     characters — but the player-role maps are keyed by player NAME
+     ("M. Sharma", "K. Dev", "R. Rana"), so sending state as-is made
+     every PUT fail with HTTP 400 ("Key value can't be empty or
+     contain $ # [ ] / or ."). sync() therefore sends an encoded
+     copy: unsafe key characters become ~XX hex (~ itself is ~7E,
+     an empty key is a bare ~), null / empty array / empty object
+     become one-key sentinels (RTDB would otherwise delete those
+     nodes and drop or shift data), NaN/Infinity become 0 and
+     undefined fields are dropped. Every Firebase read path decodes
+     before merging, so in-app state keeps the real names. */
+  function encodeSyncKey(k) {
+    k = String(k);
+    if (!k) return "~";
+    return k.replace(/[~.$#\[\]\/\u0000-\u001F\u007F]/g, function (c) {
+      var h = c.charCodeAt(0).toString(16).toUpperCase();
+      return "~" + (h.length < 2 ? "0" + h : h);
+    });
+  }
+  function decodeSyncKey(k) {
+    if (k === "~") return "";
+    return String(k).replace(/~([0-9A-F]{2})/g, function (m, h) {
+      return String.fromCharCode(parseInt(h, 16));
+    });
+  }
+  function encodeForSync(v) {
+    if (v === null) return { "~lnNull": 1 };
+    if (Array.isArray(v)) {
+      if (!v.length) return { "~lnEmptyArr": 1 };
+      return v.map(function (x) {
+        return x === undefined || typeof x === "function"
+          ? { "~lnNull": 1 } : encodeForSync(x);
+      });
+    }
+    if (typeof v === "number") return isFinite(v) ? v : 0;
+    if (v && typeof v === "object") {
+      var keys = Object.keys(v).filter(function (k) {
+        return v[k] !== undefined && typeof v[k] !== "function";
+      });
+      if (!keys.length) return { "~lnEmptyObj": 1 };
+      var out = {};
+      keys.forEach(function (k) { out[encodeSyncKey(k)] = encodeForSync(v[k]); });
+      return out;
+    }
+    return v;
+  }
+  function decodeFromSync(v) {
+    if (Array.isArray(v)) return v.map(decodeFromSync);
+    if (v && typeof v === "object") {
+      var keys = Object.keys(v);
+      if (keys.length === 1 && v["~lnNull"] === 1) return null;
+      if (keys.length === 1 && v["~lnEmptyArr"] === 1) return [];
+      if (keys.length === 1 && v["~lnEmptyObj"] === 1) return {};
+      var out = {};
+      keys.forEach(function (k) { out[decodeSyncKey(k)] = decodeFromSync(v[k]); });
+      return out;
+    }
+    return v;
+  }
+  /* Real Firebase error body (e.g. the 400 key message) for Sync
+     Status, instead of a bare "HTTP 400" nobody can act on. */
+  function httpError(r) {
+    return r.text().then(function (t) {
+      var msg = "";
+      try { msg = (JSON.parse(t) || {}).error || ""; } catch (e) {}
+      if (!msg) msg = String(t || "").replace(/\s+/g, " ").trim().slice(0, 160);
+      return new Error("HTTP " + r.status + (msg ? ": " + msg : ""));
+    }, function () { return new Error("HTTP " + r.status); });
+  }
+  function throwHttp(r) {
+    return httpError(r).then(function (e) { throw e; });
+  }
+
   /* ---------- sync layer ---------- */
   var room = params.get("room") || "";
   if (!room && !isOverlay) {
@@ -6109,25 +6214,38 @@
   }
   function demoKey() { return "sports-overlay-demo-" + room; }
   function nodeUrl() {
-    var base = dbUrl.replace(/\/+$/, "").replace(/\.json$/, "");
+    /* Tolerate a pasted URL with trailing slash, .json, query string,
+       or even the full /overlayRooms/<room> path copied from Firebase. */
+    var base = dbUrl.split(/[?#]/)[0]
+      .replace(/\/overlayRooms\/.*$/, "")
+      .replace(/\/+$/, "").replace(/\.json$/i, "");
     return base + "/overlayRooms/" + encodeURIComponent(room) + ".json";
   }
   var syncTimer = null, statusCb = null;
+  var syncInFlight = false, syncPending = false;
+  function pushSync() {
+    if (syncInFlight) { syncPending = true; return; }
+    syncInFlight = true;
+    fetch(nodeUrl(), {
+      method: "PUT", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(encodeForSync(state))
+    }).then(function (r) {
+      if (!r.ok) return throwHttp(r);
+      if (statusCb) statusCb("live", "Firebase Live — OBS আপডেট হচ্ছে");
+    }).catch(function (e) {
+      if (statusCb) statusCb("error", "Firebase-এ পাঠানো যাচ্ছে না — " + e.message);
+    }).then(function () {
+      syncInFlight = false;
+      if (syncPending) { syncPending = false; pushSync(); }
+    });
+  }
   function sync() {
     rememberRoom();
     state.updatedAt = Date.now();
     clearTimeout(syncTimer);
     syncTimer = setTimeout(function () {
       if (dbUrl) {
-        fetch(nodeUrl(), {
-          method: "PUT", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(state)
-        }).then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          if (statusCb) statusCb("live", "Firebase Live — OBS আপডেট হচ্ছে");
-        }).catch(function (e) {
-          if (statusCb) statusCb("error", "Firebase-এ পাঠানো যাচ্ছে না — URL ও Rules চেক করুন (" + e.message + ")");
-        });
+        pushSync();
       } else {
         try { localStorage.setItem(demoKey(), JSON.stringify(state)); } catch (e) {}
         var ch = bcChannel(); if (ch) ch.postMessage(clone(state));
@@ -6198,8 +6316,8 @@
     if (dbUrl) {
       var poll = function () {
         fetch(nodeUrl(), { cache: "no-store" })
-          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-          .then(adopt)
+          .then(function (r) { if (!r.ok) return throwHttp(r); return r.json(); })
+          .then(function (data) { adopt(decodeFromSync(data)); })
           .catch(function () { /* keep last frame on OBS; control shows the error */ });
       };
       poll(); setInterval(poll, 700);
@@ -6236,7 +6354,7 @@
         " Sync Status: " + text;
     }
     var err = $("errMsg");
-    if (kind === "error") { err.textContent = "❌ " + text + "। Database URL ঠিক আছে কিনা আর Rules Publish করা হয়েছে কিনা দেখুন (নিচের Firebase সেটআপ গাইড)।"; err.classList.add("show"); }
+    if (kind === "error") { err.textContent = "❌ " + text + "। আবার চেষ্টা করুন; ঠিক না হলে Database URL ও Rules চেক করুন (নিচের Firebase সেটআপ গাইড)।"; err.classList.add("show"); }
     else err.classList.remove("show");
   }
   statusCb = setStatus;
@@ -11230,13 +11348,7 @@
       var img = new Image();
       img.onerror = function () { peopleMsg(parts[0], false, "❌ ছবিটা খোলা যাচ্ছে না, অন্য ছবি দিন।"); };
       img.onload = function () {
-        var size = 256, canvas = document.createElement("canvas");
-        canvas.width = size; canvas.height = size;
-        var ctx = canvas.getContext("2d");
-        var side = Math.min(img.naturalWidth, img.naturalHeight);
-        ctx.drawImage(img, (img.naturalWidth - side) / 2,
-          (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
-        var url = canvas.toDataURL("image/jpeg", 0.85);
+        var url = shrinkImage(img, { square: true, maxChars: 90000 });
         mutate(function () {
           var person = peopleList(parts[0])[Number(parts[1])];
           if (person) person.photo = url;
@@ -11653,13 +11765,7 @@
       var img = new Image();
       img.onerror = function () { schedMsg(false, "❌ ছবিটা খোলা যাচ্ছে না, অন্য ছবি দিন।"); };
       img.onload = function () {
-        var size = 256, canvas = document.createElement("canvas");
-        canvas.width = size; canvas.height = size;
-        var ctx = canvas.getContext("2d");
-        var side = Math.min(img.naturalWidth, img.naturalHeight);
-        ctx.drawImage(img, (img.naturalWidth - side) / 2,
-          (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
-        var url = canvas.toDataURL("image/jpeg", 0.85);
+        var url = shrinkImage(img, { square: true, alpha: true, maxChars: 90000 });
         mutate(function () {
           var item = schedById(parts[0]);
           if (item) item[parts[1] + "Logo"] = url;
@@ -11866,15 +11972,7 @@
       var img = new Image();
       img.onerror = function () { logoMsg(false, "❌ ছবিটা খোলা যাচ্ছে না, অন্য ছবি দিন।"); };
       img.onload = function () {
-        var size = 256, canvas = document.createElement("canvas");
-        canvas.width = size; canvas.height = size;
-        var ctx = canvas.getContext("2d");
-        var side = Math.min(img.naturalWidth, img.naturalHeight);
-        ctx.drawImage(img,
-          (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side,
-          0, 0, size, size);
-        var url = canvas.toDataURL("image/png");
-        if (url.length > 400000) url = canvas.toDataURL("image/jpeg", 0.85);
+        var url = shrinkImage(img, { square: true, alpha: true, maxChars: 140000 });
         mutate(function () { state.brandLogo = url; });
         logoMsg(true, "✅ নতুন Logo বসেছে — Preview ও OBS Overlay-তে দেখাবে।");
       };
@@ -11932,19 +12030,8 @@
         var img = new Image();
         img.onerror = function () { teamLogoMsg(sport, false, "❌ ছবিটা খোলা যাচ্ছে না, অন্য ছবি দিন।"); };
         img.onload = function () {
-          /* Contain-fit on transparent canvas: no distortion, transparent
-             PNG logos stay transparent. Shrink until small enough to sync. */
-          var url = "";
-          [256, 192, 160, 128].forEach(function (size) {
-            if (url && url.length <= 350000) return;
-            var canvas = document.createElement("canvas");
-            canvas.width = size; canvas.height = size;
-            var ctx = canvas.getContext("2d");
-            var scale = Math.min(size / img.naturalWidth, size / img.naturalHeight);
-            var w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
-            ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
-            url = canvas.toDataURL("image/png");
-          });
+          /* Contain-fit, transparency kept, small enough to sync fast. */
+          var url = shrinkImage(img, { alpha: true, maxChars: 140000 });
           setTeamLogo(key, url);
           teamLogoMsg(sport, true, "✅ " + teamDisplayName(key) + "-এর Logo বসেছে — স্কোরবারের দুই পাশে ও Matchup VS-এ দেখাবে।");
         };
@@ -12208,7 +12295,9 @@
     refreshInputs(); renderAll();
   }
   function connect() {
-    var url = dbInput.value.trim().replace(/\/+$/, "");
+    var url = dbInput.value.trim().split(/[?#]/)[0]
+      .replace(/\/overlayRooms\/.*$/, "")
+      .replace(/\/+$/, "").replace(/\.json$/i, "");
     var rm = roomInput.value.trim();
     $("okMsg").classList.remove("show");
     if (!url) { setStatus("error", "Firebase Database URL দেওয়া হয়নি"); return; }
@@ -12220,10 +12309,15 @@
     setStatus("connecting", "Firebase-এ Connect হচ্ছে…");
     fetch(nodeUrl(), { cache: "no-store" })
       .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status + (r.status === 401 || r.status === 403 ? " — Rules Publish করা হয়নি" : ""));
+        if (!r.ok) return httpError(r).then(function (e) {
+          if (r.status === 401 || r.status === 403)
+            e.message += " — Rules Publish করা হয়নি";
+          throw e;
+        });
         return r.json();
       })
-      .then(function (data) {
+      .then(function (raw) {
+        var data = decodeFromSync(raw);
         if (data && typeof data === "object" && data.v) {
           adoptRemote(data);
           setStatus("live", "Firebase Live — আগের স্কোর লোড হয়েছে");

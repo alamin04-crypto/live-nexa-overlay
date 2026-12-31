@@ -2353,6 +2353,29 @@
   .penalty-wrap { display: none; }
   .penalty-wrap.open, .penalty-wrap.has-penalty { display: block; }
 
+  /* RESET ALL SCORE: SCORE panel-er sobar upore boro lal button —
+     ek tap-e confirm panel (shudhu Control-e, OBS-e jabe na),
+     confirm korlei Cricket + Football duitar-i score 0 theke notun. */
+  .reset-all-btn {
+    width: 100%; min-height: 66px; margin-bottom: 14px;
+    background: linear-gradient(180deg, #e53935, #b71c1c);
+    border: 2px solid #ff8a80; color: #fff;
+    border-radius: 14px; font-size: 1.3rem; font-weight: 800;
+    letter-spacing: .01em; line-height: 1.25; padding: 10px 14px;
+    box-shadow: 0 6px 18px rgba(183,28,28,.45);
+  }
+  .reset-all-btn small { display: block; font-size: .82rem; font-weight: 600; color: #ffcdd2; }
+  .reset-all-confirm {
+    display: none; margin-bottom: 14px;
+    border: 3px solid #ef5350; background: #2b0a1e;
+    border-radius: 14px; padding: 13px 14px;
+  }
+  .reset-all-confirm.show { display: block; }
+  .reset-all-confirm b { color: #ffcdd2; font-size: 1.12rem; }
+  .reset-all-confirm p { color: #f3e5f5; line-height: 1.6; margin: 7px 0 0; font-size: .96rem; }
+  .reset-all-confirm .btn-row .btn { min-height: 58px; flex: 1 1 170px; font-weight: 800; font-size: 1.02rem; }
+  .reset-all-yes { background: linear-gradient(180deg, #e53935, #b71c1c); border-color: #ff8a80; color: #fff; }
+
   /* GRAPHICS: slim lanes, bigger eye/EDIT tap targets, green = ON.
      One column so every graphic name reads in full. */
   .gfx-rows { grid-template-columns: minmax(0, 1fr); }
@@ -2459,6 +2482,16 @@
         <section class="sect simple-main" data-sect="fb-score">
           <div class="simple-head"><h2>⚽ SCORE</h2><span class="sect-sum" id="sumFbScore"></span></div>
           <div class="sect-body">
+            <button class="reset-all-btn" type="button" data-reset-all-open>🔄 Reset All Score<small>Cricket + Football — সব স্কোর 0 থেকে নতুন</small></button>
+            <div class="reset-all-confirm" data-reset-all-confirm role="dialog" aria-label="Sob score reset confirm korun">
+              <b>⚠️ সব Score Reset করবেন?</b>
+              <p><b>🏏 Cricket 0/0</b> — Overs, Wicket, Batter/Bowler-এর Figure, Partnership, Extras, This Over, Archive, Target, Milestone সব পরিষ্কার। <b>⚽ Football 0-0</b> — Clock 00:00, Card, Penalty সব পরিষ্কার। Screen/OBS-এ শুধু <b>Scorebug</b> থাকবে।</p>
+              <p>দলের নাম, Logo, Lineup, Tournament, Venue, Overs Setup, People, 2nd Match আর Position/Size <b>ঠিক থাকবে</b>।</p>
+              <div class="btn-row">
+                <button class="btn reset-all-yes" type="button" data-reset-all-yes>✅ হ্যাঁ, সব Reset করুন</button>
+                <button class="btn ghost" type="button" data-reset-all-cancel>✖ বাতিল — Reset করব না</button>
+              </div>
+            </div>
             <div class="fb-front-panel" id="fbFrontPanel" role="dialog" aria-label="Penalty hobe kina select korun"></div>
             <div class="score-ctl">
               <div class="score-side">
@@ -2723,6 +2756,16 @@
         <section class="sect simple-main" data-sect="ball">
           <div class="simple-head"><h2>🏏 SCORE</h2><span class="sect-sum" id="sumBall"></span></div>
           <div class="sect-body">
+            <button class="reset-all-btn" type="button" data-reset-all-open>🔄 Reset All Score<small>Cricket + Football — সব স্কোর 0 থেকে নতুন</small></button>
+            <div class="reset-all-confirm" data-reset-all-confirm role="dialog" aria-label="Sob score reset confirm korun">
+              <b>⚠️ সব Score Reset করবেন?</b>
+              <p><b>🏏 Cricket 0/0</b> — Overs, Wicket, Batter/Bowler-এর Figure, Partnership, Extras, This Over, Archive, Target, Milestone সব পরিষ্কার। <b>⚽ Football 0-0</b> — Clock 00:00, Card, Penalty সব পরিষ্কার। Screen/OBS-এ শুধু <b>Scorebug</b> থাকবে।</p>
+              <p>দলের নাম, Logo, Lineup, Tournament, Venue, Overs Setup, People, 2nd Match আর Position/Size <b>ঠিক থাকবে</b>।</p>
+              <div class="btn-row">
+                <button class="btn reset-all-yes" type="button" data-reset-all-yes>✅ হ্যাঁ, সব Reset করুন</button>
+                <button class="btn ghost" type="button" data-reset-all-cancel>✖ বাতিল — Reset করব না</button>
+              </div>
+            </div>
             <div class="cric-summary">
               <div class="big-score" id="cricBigScore">TMA 0/0</div>
               <div class="sub-line" id="cricSubLine">Overs 0.0</div>
@@ -3311,7 +3354,7 @@
         <summary>🏏 Cricket Graphics — কীভাবে ব্যবহার করবেন</summary>
         <div class="help-body">
           <ol>
-            <li>Control এখন শুধু <b>৪টা বড় বাটনে</b>: <b>🏏 SCORE</b> (বল-বাই-বল স্কোর), <b>👁 GRAPHICS</b> (👁/✏️), <b>👥 PLAYER</b> (Striker/Bowler/Figures), <b>⚙️ SETUP</b> (Teams, Squad, Toss, Animation, Firebase/OBS)। একবারে একটাই Panel খুলবে, শেষ Panel-টা মনে থাকবে। উপরে <b>Live Preview</b> সবসময় দেখা যাবে।</li>
+            <li>Control এখন শুধু <b>৪টা বড় বাটনে</b>: <b>🏏 SCORE</b> (বল-বাই-বল স্কোর), <b>👁 GRAPHICS</b> (👁/✏️), <b>👥 PLAYER</b> (Striker/Bowler/Figures), <b>⚙️ SETUP</b> (Teams, Squad, Toss, Animation, Firebase/OBS)। একবারে একটাই Panel খুলবে, শেষ Panel-টা মনে থাকবে। উপরে <b>Live Preview</b> সবসময় দেখা যাবে। SCORE-এর একদম উপরে <b>🔄 Reset All Score</b> বাটন — চাপলেই Confirm Panel আসবে, Confirm করলে <b>Cricket + Football দুটোরই স্কোর 0 থেকে নতুন</b> হবে (দলের নাম, Logo, Lineup, Tournament, Venue, Overs Setup, People, 2nd Match ঠিক থাকবে; Screen/OBS-এ শুধু Scorebug থাকবে)।</li>
             <li><b>🏟️ Match Setup (SETUP-এর সবার উপরে):</b> 1️⃣ <b>🏏 Overs Setup</b> (5/8/10/12/15/20/50 বা Custom — Scorebug-এ 14.4/15-এর মতো খেলা/মোট Overs, বাকি বল, Projected, Target/RRR সব Auto) + Tournament/Venue, 2️⃣ দুই Team-এর নাম/Logo, 3️⃣ Lineup, 4️⃣ Toss, 5️⃣ Commentary, 6️⃣ Live Stream, 7️⃣ অতিথি — এক জায়গায় সাজালেই Scorebug, Matchup, Preview, Lineup, Scorecard, Lower-Third সব Auto বদলে যাবে। <b>Team Logo:</b> দুই দলের Logo আপলোড বা URL দিয়ে বসান — স্কোরবারের দুই পাশে, <b>🆚 Matchup VS</b>, Lineup, Scorecard, Lower-Third-এ দেখাবে। Logo না থাকলে দলের রঙে Monogram। <b>Swap Sides</b> চাপলে বাম-ডান দল Logo-সহ অদলবদল হবে; Innings বদলালেও Logo দলের সাথেই পাশ বদলে নেবে।</li>
             <li>ম্যাচ শুরুর আগে <b>Squad / Lineup</b> (Match Setup → 3️⃣)-এ দুই দলের Player-এর নাম সেট করুন। 8/9/10 জনের ম্যাচ হলে বাড়তি নাম <b>🗑</b> দিয়ে বাদ দিন, বেশি লাগলে <b>➕ Add Player</b> দিয়ে Substitute যোগ করুন। ▲▼ দিয়ে অর্ডার বদলান।</li>
             <li><b>Auto-Save:</b> প্রতি বল চাপলেই কে কত বল খেলল, কত রান করল, কে আউট হলো (কার বলে), বোলার কত ওভারে কত রান/উইকেট দিল — সব নিজে নিজে সেভ হয় (PLAYER → Figures)।</li>
@@ -12027,6 +12070,81 @@
     });
     refreshInputs();
     openPlayerSelect("reset");
+  });
+
+  /* ----- RESET ALL SCORE (SCORE panel-er upore boro lal button) -----
+     Cricket + Football duitar-i score ekbare 0 theke notun: ekta
+     mutate = ekta sync, tai OBS-e flicker hobe na. Graphics shudhu
+     Scorebug. Teams, Logo, Lineup/Roles, Tournament, Venue, Overs
+     Setup, People, 2nd Match draft, Animation/Position/Size ar
+     Firebase room/db — sob thik thake. Confirm panel shudhu
+     Control-e, OBS-e jay na. */
+  function resetAllScores() {
+    mutate(function () {
+      var c = C();
+      resetInningsFields(); /* score/overs/wickets/batters/bowler/
+        partnership/extras/this-over/milestone — sob 0 */
+      c.innings = "1st Innings";
+      c.target = 0; c.archives = []; c.viewInnings = "current";
+      c.graphic = ""; c.lower = ""; c.scorebugVisible = true;
+      c.overrides = {};
+      c.resultText = ""; c.potmName = ""; c.potmStat = ""; c.potmDetail = "";
+      c.lastMatch = null;
+      var f = state.football;
+      f.homeScore = 0; f.awayScore = 0; f.info = ""; f.period = "1st Half";
+      f.addedMinutes = 0; f.cards = []; f.lastCard = null;
+      f.goal = { id: "", side: "home", scorer: "", minute: "", at: 0, dur: 5 };
+      f.penalty = { active: false, finished: false, skipped: false, winner: "",
+        shotsHome: ["inactive","inactive","inactive","inactive","inactive"],
+        shotsAway: ["inactive","inactive","inactive","inactive","inactive"] };
+      f.overrides = {};
+      fbSetGraphic(""); f.scorebugVisible = true;
+      f.clock = { running: false, baseSeconds: 0, startedAt: null };
+      f.lastMatch = null;
+      state.event = { id: "", type: "", text: "", sub: "", at: 0, dur: 5 };
+      controlNote = "🔄 সব Score Reset — Cricket 0/0, Football 0-0। " +
+        "দল, Logo, Lineup আর Setup ঠিক আছে।";
+    });
+    inningsPromptState = null; resultPromptState = null;
+    duckPromptState = null; bowlerPicker = null; bowlerPrompt = null;
+    pickerArmed = ""; overJustEnded = null; pendingTossApply = null;
+    ["fbScorerNameQuick", "fbScorerName", "fbCardPlayer"].forEach(function (id) {
+      var el = $(id); if (el) el.value = "";
+    });
+    refreshInputs(); renderAll();
+    fbMsg("🔄 সব Score Reset — Football 0-0, Clock 00:00, Card/Penalty পরিষ্কার। Cricket-ও 0/0।", true);
+    openPlayerSelect("reset"); /* cricket: Player Select samne */
+  }
+  document.querySelectorAll("[data-reset-all-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var body = btn.closest(".sect-body");
+      var panel = body && body.querySelector("[data-reset-all-confirm]");
+      if (!panel) return;
+      var open = panel.classList.contains("show");
+      document.querySelectorAll("[data-reset-all-confirm]").forEach(function (p) {
+        p.classList.remove("show");
+      });
+      if (!open) {
+        panel.classList.add("show");
+        setTimeout(function () {
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 60);
+      }
+    });
+  });
+  document.querySelectorAll("[data-reset-all-cancel]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var panel = btn.closest("[data-reset-all-confirm]");
+      if (panel) panel.classList.remove("show");
+    });
+  });
+  document.querySelectorAll("[data-reset-all-yes]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-reset-all-confirm]").forEach(function (p) {
+        p.classList.remove("show");
+      });
+      resetAllScores();
+    });
   });
   armConfirm($("cricNewMatch"), "🆕 নতুন ম্যাচ — Stats 0/0, Squad ও Logo থাকবে", function () {
     mutate(function () {

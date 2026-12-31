@@ -23,13 +23,13 @@
   input, select { min-height: 2.75rem; }
 
   /* ============ 1920x1080 STAGE (OBS + Preview identical) ============ */
-  body.overlay-mode { background: transparent !important; overflow: hidden; padding: 0; }
+  body.overlay-mode { background: transparent !important; overflow: hidden; padding: 0; width: 100vw; height: 100vh; height: 100dvh; }
   body.overlay-mode .stage-viewport, body.overlay-mode .stage-1920, body.overlay-mode .ov-content { background: transparent !important; }
   body.overlay-mode #controlRoot { display: none !important; }
   #overlayRoot { display: none; }
   body.overlay-mode #overlayRoot { display: block; }
   .stage-viewport { position: relative; overflow: hidden; }
-  body.overlay-mode .stage-viewport { position: fixed; inset: 0; }
+  body.overlay-mode .stage-viewport { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; }
   .stage-1920 {
     position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
     transform-origin: 0 0; font-size: 19.2px; overflow: hidden;
@@ -3309,8 +3309,9 @@
             <ol class="gh-steps">
               <li>OBS khulun → <b>Sources</b> panel-e <b>+</b> → <b>Browser</b> select korun, naam din <code>Score Overlay</code>।</li>
               <li><b>URL</b> ghore uporer <b>OBS Overlay URL</b> paste korun (Firebase connect korle niche <b>Room shoho</b> full link ashbe — tokhon shei link-tai bosaben, jate Control-er sathe sync hoy)।</li>
-              <li><b>Width: 1920</b> ar <b>Height: 1080</b> bosiye OK chapuন।</li>
+              <li><b>Width: 1920</b> ar <b>Height: 1080</b> bosiye OK chapuন। (Onno size dileo page nijei fit hoye jabe, tobe 1920×1080-ei sobcheye porishkar dekhabe।)</li>
               <li>Sources list-e <b>Score Overlay</b>-ke camera/video source-er <b>upore</b> rakhun — background transparent, shudhu score/graphics dekhabe।</li>
+              <li>Scorebug <b>kete gele / niche neme gele</b>: OBS preview-te <b>Score Overlay</b> source-ta select kore <b>right-click → Transform → Fit to screen</b> (keyboard: <b>Ctrl+F</b>) chapuন — puro overlay screen-er bhetore thikmoto boshe jabe।</li>
             </ol>
             <div class="sync-status-line connecting" id="syncStatusLine" role="status">🔵 Sync Status: Firebase Ready — niche Save &amp; Connect chaplei Live hobe</div>
           </div>
@@ -3392,11 +3393,12 @@
           <ol>
             <li>OBS খুলুন, <b>Sources</b> প্যানেলে <b>+</b> চাপুন → <b>Browser</b> সিলেক্ট করুন, নাম দিন <code>Score Overlay</code>।</li>
             <li><b>URL</b> ঘরে SETUP → Firebase + OBS Setup-এর <b>OBS Overlay URL</b> পেস্ট করুন।</li>
-            <li><b>Width: 1920</b> এবং <b>Height: 1080</b> বসান, OK চাপুন।</li>
+            <li><b>Width: 1920</b> এবং <b>Height: 1080</b> বসান, OK চাপুন। অন্য size দিলেও page নিজেই screen-এ fit হয়ে যাবে, তবে 1920×1080-এই সবচেয়ে পরিষ্কার দেখাবে।</li>
             <li>Sources তালিকায় <b>Score Overlay</b>-কে ক্যামেরা/ভিডিও সোর্সের <b>উপরে</b> রাখুন, যাতে স্কোরবার সবার উপরে দেখায়।</li>
             <li>এবার ফোন বা অন্য PC থেকে <b>Control URL</b> খুলে স্কোর বদলান — OBS-তে সাথে সাথে আপডেট হবে।</li>
           </ol>
           <ul>
+            <li><b>Scorebug কেটে গেলে / নিচে নেমে গেলে:</b> OBS preview-তে <b>Score Overlay</b> source-টা select করে <b>right-click → Transform → Fit to screen</b> (keyboard: <b>Ctrl+F</b>) চাপুন — পুরো overlay screen-এর ভেতরে ঠিকমতো বসে যাবে, Scorebug আর কাটবে না।</li>
             <li>Overlay-এর Background সম্পূর্ণ Transparent, তাই শুধু স্কোরবার/গ্রাফিক্সটাই ভিডিওর উপর ভাসবে।</li>
             <li>স্কোরবার না দেখালে: SETUP → Overlay Settings-এ "Overlay দেখান" সুইচ অন আছে কিনা ও Firebase Live (সবুজ) আছে কিনা দেখুন।</li>
             <li>ম্যাচ শুরুর আগে একবার FOUR/SIX টেস্ট বাটনে অ্যানিমেশন দেখে নিন।</li>
@@ -6053,12 +6055,19 @@
     container._unitKeys = newKeys;
   }
 
-  /* ---------- 1920x1080 stage fitting ---------- */
+  /* ---------- 1920x1080 stage fitting ----------
+     The stage ALWAYS fits fully inside whatever viewport it is given
+     (OBS Browser Source at any Width/Height, a browser window, a
+     phone): uniform scale = min(vw/1920, vh/1080), centred, never
+     stretched and never clipped. A 5% broadcast safe-area inset is
+     built in, so the scorebug / THIS OVER / LIVE badge keep a clear
+     margin from every edge even if the OBS source is placed a few
+     percent too large or a little off-centre on the canvas. */
   function fitStage(viewport, stage) {
     if (!viewport || !stage) return;
     var w = viewport.clientWidth, h = viewport.clientHeight;
     if (!w || !h) return;
-    var sc = Math.min(w / 1920, h / 1080);
+    var sc = Math.min(w / 1920, h / 1080) * 0.95;
     stage.style.transform = "translate(" + ((w - 1920 * sc) / 2) + "px," +
       ((h - 1080 * sc) / 2) + "px) scale(" + sc + ")";
     stage.style.fontSize = (19.2 * Math.max(0.7, Math.min(1.1, num(state.scale) || 1))) + "px";
@@ -6303,6 +6312,19 @@
       renderOverlay();
     }
     window.addEventListener("resize", renderOverlay);
+    window.addEventListener("orientationchange", renderOverlay);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", renderOverlay);
+    /* OBS can resize the Browser Source without a window resize event
+       reaching the page — watch the viewport size and refit the stage
+       the moment it changes, so the scorebug can never sit clipped. */
+    var lastFitW = 0, lastFitH = 0;
+    setInterval(function () {
+      var w = viewport.clientWidth, h = viewport.clientHeight;
+      if (w && h && (w !== lastFitW || h !== lastFitH)) {
+        lastFitW = w; lastFitH = h;
+        fitStage(viewport, stage);
+      }
+    }, 400);
     var fbOverlaySig = "";
     setInterval(function () {
       document.querySelectorAll("[data-clock]").forEach(function (el) { el.textContent = fmtFootballClock(clockSeconds()); });

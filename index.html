@@ -393,6 +393,9 @@
   .chip-classic i:nth-child(1) { flex: 1.35; background: linear-gradient(180deg,#fff,#bcbcbc); }
   .chip-classic i:nth-child(2) { flex: 1.25; background: linear-gradient(180deg,#8f8f8f 62%,#000 62%); }
   .chip-classic i:nth-child(3) { flex: .95; background: linear-gradient(180deg,#fff,#bcbcbc); }
+  .chip-broadcast i:nth-child(1) { flex: 1.1; background: linear-gradient(100deg,#046A3B,#00B36B); }
+  .chip-broadcast i:nth-child(2) { flex: 1.3; background: #07122E; }
+  .chip-broadcast i:nth-child(3) { flex: 1.1; background: #07122E; }
 
 
   /* ============ MATCH SETUP (one compact place) + PEOPLE ============ */
@@ -2895,13 +2898,168 @@
   .lu-name { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .lu-role { flex:none; font-weight:800; opacity:.65; font-size:.85em; }
   .lu-bench { margin-top:.6em; font-size:1.25em; opacity:.75; font-weight:600; }
-  .seg-row:has([data-dur]) { grid-template-columns:repeat(4,1fr); }
+  .seg-row:has([data-dur]) { grid-template-columns:repeat(5,1fr); }
 
 
   .match-bar select { width:132px; }
   .match-bar .mb-title { display:block; }
 
   @media (max-width:980px) { body.in-match #controlRoot .simple-nav { display:none; } }
+
+  /* ===== v15 DIRECTOR GRAPHICS (collected scenes, measured spec) =====
+     Cricket default broadcast bar: 95% wide, 31/38/31 segments,
+     green score / navy batters+bowler / yellow dot+CRR. Themes
+     re-skin the same layout through the skin variables. */
+  .ov-bottom.bc-wrap { bottom:1.9em; padding:0 2.5em; gap:.45em; }
+  .bc-watermark { display:inline-flex; align-items:center; gap:.45em; justify-self:end;
+    color:#fff; font-weight:800; font-style:italic; font-size:1.25em; white-space:nowrap;
+    text-shadow:0 .1em .35em rgba(0,0,0,.65); }
+  .bc-watermark .brand-logo { width:2em; height:2em; }
+  .cbug.broadcast { grid-template-columns:31fr 38fr 31fr; min-height:3.65em; height:3.65em;
+    border-radius:.42em; overflow:hidden; color:#fff;
+    box-shadow:0 .45em 1.1em rgba(0,0,0,.55), inset 0 .08em 0 rgba(255,255,255,.35);
+    font-family:"Barlow Condensed","Hind Siliguri",sans-serif; }
+  .bc-score { position:relative; display:flex; align-items:center; gap:.7em; min-width:0;
+    padding:.25em 1em .25em 1.15em; color:#fff;
+    background:linear-gradient(100deg,#046A3B,#00B36B); }
+  .skin-wrap .bc-score { background:linear-gradient(100deg,var(--skin-bg2),var(--skin-accent)); }
+  .bc-score .team-logo,.bc-score .team-mono { width:2.7em; height:2.7em; flex:none; }
+  .bc-score .team-mono { font-size:1em; display:flex; align-items:center; justify-content:center; }
+  .bc-abbr { font-size:1.35em; flex:none; font-weight:800; letter-spacing:.14em; line-height:1; opacity:.92; }
+  .bc-big { font-size:2.65em; font-weight:800; line-height:.95; font-variant-numeric:tabular-nums;
+    white-space:nowrap; text-shadow:0 .04em .18em rgba(0,0,0,.35); }
+  .bc-big .wk { font-size:.62em; font-weight:700; opacity:.9; }
+  .bc-stack { margin-left:auto; text-align:right; line-height:1.12; flex:none; }
+  .bc-overs { font-size:1.05em; font-weight:700; letter-spacing:.06em; white-space:nowrap; }
+  .bc-crr { font-size:1em; font-weight:800; letter-spacing:.05em; color:#FFD400; white-space:nowrap; }
+  .skin-wrap .bc-crr { color:var(--skin-accent2); }
+  .bc-bats,.bc-bowl { background:#07122E; color:#fff; min-width:0;
+    display:flex; flex-direction:column; justify-content:center; padding:.28em 1.1em; }
+  .skin-wrap .bc-bats,.skin-wrap .bc-bowl { background:var(--skin-bg); color:var(--skin-fg); }
+  .bc-bats { border-left:.14em solid rgba(255,255,255,.16); border-right:.14em solid rgba(255,255,255,.16); }
+  .bc-row { display:flex; align-items:baseline; gap:.55em; min-width:0; line-height:1.18;
+    font-size:1.38em; font-weight:700; text-transform:uppercase; white-space:nowrap; }
+  .bc-row .ydot { color:#FFD400; font-size:.72em; flex:none; }
+  .skin-wrap .bc-row .ydot { color:var(--skin-accent2); }
+  .bc-row .nm { overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .bc-row .fig { margin-left:auto; font-size:1.12em; font-weight:800; flex:none; font-variant-numeric:tabular-nums; }
+  .bc-row .balls { color:rgba(255,255,255,.55); font-weight:600; font-size:.82em; }
+  .bc-row.dim { opacity:.72; }
+  .bc-row.out-row { background:linear-gradient(90deg,#0d47a1,#1565c0); border-radius:.25em;
+    padding:0 .45em; margin:0 -.45em; opacity:1; }
+  .bc-row .out-badge { font-size:.5em; }
+  .bc-bowl .bc-row { font-size:1.32em; }
+  .bc-over { display:flex; align-items:center; gap:.5em; margin-top:.18em; min-width:0; }
+  .bc-over .to-lbl { font-size:.82em; font-weight:800; letter-spacing:.14em; color:#FFD400; white-space:nowrap; }
+  .skin-wrap .bc-over .to-lbl { color:var(--skin-accent2); }
+  .bc-chips { display:inline-flex; gap:.28em; align-items:center; min-width:0; overflow:hidden; }
+  .bc-chips .ball-dot { width:1.55em; height:1.55em; min-width:1.55em; font-size:.78em; animation:none; }
+  .cbug.broadcast .ev-marquee { clip-path:none; border-radius:0; }
+  .cbug.broadcast .mq-word { font-size:2.55em; }
+  /* marquee: bright green, one solid word among outlines */
+  .ev-marquee.mq-green { background:linear-gradient(100deg,#00A651,#00C853 60%,#00A651); }
+  .mq-track { animation-duration:2.6s; }
+
+  /* Director scene graphics */
+  .dir-intro { position:absolute; left:0; right:0; margin:0 auto; bottom:9em;
+    width:76em; max-width:94%; z-index:4; color:#fff;
+    font-family:"Barlow Condensed","Hind Siliguri",sans-serif;
+    filter:drop-shadow(0 .6em 1.4em rgba(0,0,0,.6)); }
+  .dir-comp { text-align:center; font-size:1.5em; font-weight:800; letter-spacing:.22em;
+    text-transform:uppercase; color:#fff; text-shadow:0 .1em .4em rgba(0,0,0,.7); margin-bottom:.5em; }
+  .dir-team-bar { display:flex; align-items:center; gap:1.1em; padding:.75em 1.6em;
+    background:linear-gradient(100deg,var(--skin-bg,#07122E),var(--skin-bg2,#123a7a));
+    color:var(--skin-fg,#fff); clip-path:polygon(1.2em 0,100% 0,calc(100% - 1.2em) 100%,0 100%); }
+  .dir-team-bar .team-logo,.dir-team-bar .team-mono { width:4.6em; height:4.6em; flex:none; }
+  .dir-team-bar .team-mono { font-size:1.6em; display:flex; align-items:center; justify-content:center; }
+  .dir-team-name { flex:1; min-width:0; font-size:3.1em; font-weight:800; text-transform:uppercase;
+    line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dir-team-short { flex:none; font-size:1.35em; font-weight:800; letter-spacing:.12em;
+    background:var(--skin-accent,#f5b301); color:#07122E; padding:.18em .7em; border-radius:.3em; }
+  .dir-vs { text-align:center; font-size:2.4em; font-weight:800; font-style:italic; line-height:1.15;
+    color:#fff; text-shadow:0 .08em .3em rgba(0,0,0,.75); }
+  .dir-vs .brand-inline { font-size:.55em; font-style:normal; vertical-align:middle; margin-left:.6em; }
+  .dir-foot { text-align:center; margin-top:.55em; font-size:1.45em; font-weight:700;
+    color:#fff; text-shadow:0 .1em .4em rgba(0,0,0,.75); }
+  .dir-panel-wrap { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    padding:3em 4em; z-index:4; }
+  .dir-panel { width:82em; max-width:100%; max-height:100%; display:flex; flex-direction:column;
+    border-radius:.6em; overflow:hidden; background:#fff; color:#07122E;
+    box-shadow:0 .7em 1.8em rgba(0,0,0,.55);
+    font-family:"Barlow Condensed","Hind Siliguri",sans-serif; }
+  .dir-panel .g-head { flex:none; }
+  .skin-wrap .dir-panel .g-head { background:linear-gradient(90deg,var(--skin-bg),var(--skin-bg2)); color:var(--skin-fg); }
+  .dir-rows { overflow:hidden; }
+  .dir-row { display:grid; align-items:center; gap:1em; padding:.42em 1.2em;
+    font-size:1.62em; font-weight:600; line-height:1.2; }
+  .dir-row:nth-child(even) { background:#eef2f7; }
+  .dir-row.head { background:#07122E; color:#fff; font-size:1.15em; font-weight:800;
+    letter-spacing:.12em; text-transform:uppercase; padding:.55em 1.2em; }
+  .skin-wrap .dir-row.head { background:var(--skin-bg); color:var(--skin-fg); }
+  .dir-row .num { font-weight:800; color:#64748b; text-align:center; }
+  .dir-row .nm { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; }
+  .dir-row .nm small { display:block; font-size:.68em; font-weight:600; color:#64748b;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dir-row .val { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .dir-row .val.hl { font-weight:800; font-size:1.12em; }
+  .dir-row .team-logo,.dir-row .team-mono { width:1.9em; height:1.9em; }
+  .dir-row .team-mono { font-size:.72em; display:flex; align-items:center; justify-content:center; }
+  .dir-cols { display:grid; grid-template-columns:1fr 1fr; }
+  .dir-cols > div { min-width:0; }
+  .dir-cols > div + div { border-left:.14em solid #e2e8f0; }
+  .dir-col-head { padding:.5em 1.1em; font-size:1.25em; font-weight:800; letter-spacing:.14em;
+    text-transform:uppercase; background:#07122E; color:#FFD400; }
+  .skin-wrap .dir-col-head { background:var(--skin-bg); color:var(--skin-accent2); }
+  .dir-player { display:flex; align-items:center; gap:1.4em; }
+  .dir-photo { width:7.2em; height:7.2em; flex:none; border-radius:50%; object-fit:cover;
+    border:.22em solid var(--skin-accent,#f5b301); background:#07122E; color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:2.2em; font-weight:800; }
+  img.dir-photo { display:block; }
+  .dir-player-main { min-width:0; flex:1; }
+  .dir-player-name { font-size:3.4em; font-weight:800; text-transform:uppercase; line-height:1.02;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dir-player-sub { font-size:1.6em; font-weight:700; color:#475569; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; }
+  .sponsor-strip { position:absolute; left:2.5%; right:2.5%; bottom:1.9em; z-index:5;
+    display:flex; align-items:center; gap:1.2em; padding:.7em 1.6em; color:#fff;
+    background:linear-gradient(100deg,var(--skin-bg,#07122E),var(--skin-bg2,#123a7a));
+    border-radius:.42em; box-shadow:0 .5em 1.2em rgba(0,0,0,.55);
+    font-family:"Barlow Condensed","Hind Siliguri",sans-serif; }
+  .sponsor-strip .sp-logo { width:3.4em; height:3.4em; object-fit:contain; flex:none; }
+  .sponsor-strip .sp-txt { flex:1; min-width:0; font-size:2em; font-weight:800; text-transform:uppercase;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sponsor-strip .sp-sub { font-size:1.25em; font-weight:600; opacity:.85; white-space:nowrap; }
+  /* GOAL lower-third measured: 34% x ~9%, bottom-left, gold edge */
+  .goal-lower { left:2.5%; bottom:6%; width:34%; min-width:34em; max-width:60%;
+    min-height:5.4em; border-radius:.35em; clip-path:none; }
+  .goal-lower .gl-edge { background:#F5B301; width:.5em; }
+  .skin-wrap .goal-lower .gl-edge { background:var(--skin-accent,#F5B301); }
+  .gl-label { color:#F5B301; }
+  .skin-wrap .gl-label { color:var(--skin-accent,#F5B301); }
+
+  /* Director control sheet (white, 2-col grid) */
+  .dir-sheet { background:#fff; border-radius:22px 22px 14px 14px; padding:10px 14px 16px;
+    margin:0 0 16px; box-shadow:0 8px 28px rgba(11,30,58,.16); color:#0b1e3a;
+    border:1px solid #e5eaf2; }
+  .dir-sheet .dir-handle { width:52px; height:5px; border-radius:99px; background:#cbd5e1;
+    margin:2px auto 10px; }
+  .dir-sheet h3 { margin:0; font-size:1.25rem; color:#0b1e3a; display:flex; align-items:center; gap:8px; }
+  .dir-sheet h3 .dir-live { margin-left:auto; font-size:.78rem; font-weight:800; color:#047857;
+    background:#d1fae5; border-radius:99px; padding:4px 10px; white-space:nowrap; }
+  .dir-sheet p { margin:4px 0 12px; color:#64748b; font-size:.9rem; }
+  .dir-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .dir-btn { display:flex; align-items:center; gap:9px; text-align:left; min-height:56px;
+    background:#f1f5f9; border:2px solid transparent; border-radius:14px; padding:9px 12px;
+    font-weight:800; color:#0b1e3a; font-size:.98rem; line-height:1.15; }
+  .dir-btn .d-ic { font-size:1.25rem; flex:none; }
+  .dir-btn small { display:block; font-weight:600; color:#64748b; font-size:.74rem; margin-top:2px; }
+  .dir-btn.on { background:#0b1e3a; color:#fff; border-color:#00b36b;
+    box-shadow:0 0 0 2px rgba(0,179,107,.35); }
+  .dir-btn.on small { color:#a7f3d0; }
+  .dir-clear { grid-column:1 / -1; justify-content:center; background:#fef2f2; color:#b91c1c;
+    border-color:#fecaca; font-size:1.05rem; }
+  .dir-clear.on { background:#b91c1c; color:#fff; }
+  @media (max-width:420px) { .dir-btn { font-size:.9rem; padding:8px 9px; } }
 </style>
 </head>
 <body>
@@ -3270,7 +3428,8 @@
               <button class="seg-btn" type="button" data-dur="3">3s</button>
               <button class="seg-btn" type="button" data-dur="5">5s</button>
               <button class="seg-btn" type="button" data-dur="8">8s</button>
-              <button class="seg-btn" type="button" data-dur="12">12s</button>
+              <button class="seg-btn" type="button" data-dur="10">10s</button>
+              <button class="seg-btn" type="button" data-dur="15">15s</button>
             </div>
           </div>
         </details>
@@ -3360,6 +3519,7 @@
                 <span class="style-quick-lbl">🏏 Score Card Style</span>
                 <button class="style-quick-btn" type="button" data-scorebug-style="nexa"><span class="style-chip chip-nexa" aria-hidden="true"><i></i><i></i><i></i></span><span>Style 1<small>Live Nexa বেগুনি</small></span></button>
                 <button class="style-quick-btn" type="button" data-scorebug-style="classic"><span class="style-chip chip-classic" aria-hidden="true"><i></i><i></i><i></i></span><span>Style 2<small>Classic সাদা/ধূসর</small></span></button>
+                <button class="style-quick-btn" type="button" data-scorebug-style="broadcast"><span class="style-chip chip-broadcast" aria-hidden="true"><i></i><i></i><i></i></span><span>Style 3<small>Broadcast সবুজ/নেভি (Default)</small></span></button>
               </div>
               <div class="gfx-row" data-row="graphic:matchup"><div class="gfx-info">🆚 Matchup / VS<small>দুই দলের বড় Logo • VS • নাম</small></div><button class="eye-btn" type="button" data-graphic="matchup" aria-label="Matchup VS screen-e dekhan/lukan"><span class="eye-ic">👁</span><small>OFF</small></button><button class="edit-btn" type="button" data-edit="graphic:matchup" aria-label="Matchup VS edit">✏️<small>EDIT</small></button></div>
               <div class="gfx-row" data-row="graphic:preview"><div class="gfx-info">Match Preview<small>Logo-সহ দুই দল • ভেন্যু • তারিখ</small></div><button class="eye-btn" type="button" data-graphic="preview" aria-label="Match Preview screen-e dekhan/lukan"><span class="eye-ic">👁</span><small>OFF</small></button><button class="edit-btn" type="button" data-edit="graphic:preview" aria-label="Match Preview edit">✏️<small>EDIT</small></button></div>
@@ -3714,7 +3874,8 @@
               <button class="seg-btn" type="button" data-dur="3">3s</button>
               <button class="seg-btn" type="button" data-dur="5">5s</button>
               <button class="seg-btn" type="button" data-dur="8">8s</button>
-              <button class="seg-btn" type="button" data-dur="12">12s</button>
+              <button class="seg-btn" type="button" data-dur="10">10s</button>
+              <button class="seg-btn" type="button" data-dur="15">15s</button>
             </div>
             <div class="test-row">
               <button class="test-btn t4" type="button" data-test-event="four">▶ FOUR! টেস্ট</button>
@@ -3755,6 +3916,7 @@
           <div class="style-row" role="group" aria-label="Cricket scorebug style">
             <button class="gfx-btn" type="button" data-scorebug-style="nexa">Style 1 — Live Nexa<small>বেগুনি বার • মাঝখানে Live Nexa Logo</small></button>
             <button class="gfx-btn" type="button" data-scorebug-style="classic">Style 2 — Classic<small>বামে Batter • মাঝে Score + Run Rate • ডানে Bowler</small></button>
+            <button class="gfx-btn" type="button" data-scorebug-style="broadcast">Style 3 — Broadcast (Default)<small>সবুজ Score • নেভি Batter/Bowler • This Over chips</small></button>
           </div>
           <p class="sect-hint" style="margin-top:8px">🏏 Cricket আর ⚽ Football-এর <b>Tournament নাম আলাদা</b> — উপরে দুটো Box-এই লিখুন; Cricket নাম স্কোরবারের উপরের Strip, Matchup, Preview ও Tournament Lower-Third-এ, Football নাম Scorebar-এর উপরে ও Matchup/Result কার্ডে দেখাবে। প্রতিটা Graphics-এর <b>জায়গা (Corner/Side/Centre) আর সাইজ (Small/Medium/Large)</b> বদলাতে GRAPHICS-এ সেই Graphics-এর <b>✏️ EDIT → 📍 Position / 🔎 Size</b> — Camera-র খেলা ঢাকা পড়লে Graphics-টা অন্য দিকে সরিয়ে দিন, Background Transparent-ই থাকবে।</p>
           <p class="sect-title">🎬 অ্যানিমেশন স্টাইল — Animation Mode (৩টি ক্যাটাগরি)</p>
@@ -3982,6 +4144,7 @@
       position: "top-left", scale: 1, visible: true, live: true,
       eventDur: 5, brandLogo: "", animMode: "soft", animSpeed: "normal",
       skin: null, eventStyle: "marquee", /* marquee | marquee-green | centre */
+      director: { scene: "", at: 0, pointsTitle: "", pointsRows: [], infoText: "", sponsorText: "" },
       gfxPlace: {}, /* per-graphic {pos, size} — EDIT panel Position/Size */
       /* Shared people: commentary box, live-stream team, honored guests.
          Same lists in cricket + football; photo = data URL or https URL. */
@@ -4000,6 +4163,7 @@
           shotsAway: ["inactive","inactive","inactive","inactive","inactive"] },
         clock: { running: false, baseSeconds: 0, startedAt: null },
         homePlayers: [], awayPlayers: [], timeline: [], lastSub: null, venue: "", matchDate: "", matchTime: "",
+        bugX: 5, bugY: 5, /* scorebug position % from top-left */
         lastMatch: null
       },
       cricket: {
@@ -4049,7 +4213,7 @@
         toss: "Rudra Mavericks Chose To Bat",
         tossWinner: "A", tossDecision: "bat", tossManual: false,
         brand: "Live Nexa", promo: "Watch Live Nexa • Live", promoOn: false,
-        scorebugStyle: "nexa", /* nexa = Style 1 Live Nexa centre, classic = Style 2 */
+        scorebugStyle: "broadcast", /* broadcast = measured default, nexa = Style 1, classic = Style 2 */
         xiA: "S. Dhaka\nArjun\nKeshav\nM. Sharma\nV. Singh\nDilip\nHari\nRahul\nRaj\nR. Rana\nAkash",
         xiB: "Chintu\nK. Dev\nYash\nJatin\nGanesh\nShyam\nRaju\nAkshay\nSahil\nAbhay\nShiv",
         squadA: [], squadB: [],
@@ -4819,7 +4983,7 @@
        on football too — keep showing exactly that until it is edited),
        cricket scorebug style, and per-graphic position/size. */
     if (typeof ff.tournament !== "string") ff.tournament = String(state.tournament || "");
-    if (C().scorebugStyle !== "classic") C().scorebugStyle = "nexa";
+    if (["broadcast","classic","nexa"].indexOf(C().scorebugStyle) < 0) C().scorebugStyle = "broadcast";
     C().totalOvers = totalOvers(); /* Overs Setup: 1-100, khali hole 20 */
     if (!state.gfxPlace || typeof state.gfxPlace !== "object" || Array.isArray(state.gfxPlace))
       state.gfxPlace = {};
@@ -4911,6 +5075,7 @@
         .slice(0, 30).map(function (x) { return { name: String(x.name).slice(0,40),
           jersey: String(x.jersey || "").slice(0,4),
           role: ["GK","DEF","MID","FWD"].indexOf(x.role) >= 0 ? x.role : "MID",
+          photo: validLogo(x.photo) ? x.photo : "",
           playing: x.playing !== false }; });
     });
     if (!Array.isArray(ff.timeline)) ff.timeline = asArray(ff.timeline);
@@ -4927,7 +5092,20 @@
       if (!sk.bg) state.skin = null;
     } else state.skin = null;
     if (["marquee","marquee-green","centre"].indexOf(state.eventStyle) < 0) state.eventStyle = "marquee";
-    state.v = 14;
+    ff.bugX = Math.max(0, Math.min(80, ff.bugX === undefined ? 5 : num(ff.bugX)));
+    ff.bugY = Math.max(0, Math.min(85, ff.bugY === undefined ? 5 : num(ff.bugY)));
+    if (!state.director || typeof state.director !== "object") state.director = {};
+    state.director.scene = String(state.director.scene || "").slice(0, 40);
+    state.director.pointsTitle = String(state.director.pointsTitle || "").slice(0, 80);
+    state.director.infoText = String(state.director.infoText || "").slice(0, 120);
+    state.director.sponsorText = String(state.director.sponsorText || "").slice(0, 120);
+    state.director.pointsRows = (Array.isArray(state.director.pointsRows) ? state.director.pointsRows : [])
+      .filter(function (r) { return r && typeof r === "object" && String(r.name || "").trim(); })
+      .slice(0, 12).map(function (r) { return { name: String(r.name).slice(0, 50),
+        short: String(r.short || "").slice(0, 5), color: /^#[0-9a-f]{6}$/i.test(r.color || "") ? r.color : "#1d4ed8",
+        logo: validLogo(r.logo) ? r.logo : "", p: num(r.p), w: num(r.w), d: num(r.d), l: num(r.l),
+        gf: num(r.gf), ga: num(r.ga), pts: num(r.pts) }; });
+    state.v = 15;
   }
   /* Manual graphic overrides: non-empty override wins over live (auto) value */
   function ov(g, key, auto) {
@@ -4945,7 +5123,8 @@
     return String((state.football && state.football.tournament) || "").trim();
   }
   function scorebugStyle() {
-    return C().scorebugStyle === "classic" ? "classic" : "nexa";
+    return ["broadcast","classic","nexa"].indexOf(C().scorebugStyle) >= 0
+      ? C().scorebugStyle : "broadcast";
   }
   /* Classic centre segment is narrow: a long batting-team name would
      ellipsis away, so it shows the team's Short name instead (the
@@ -5151,8 +5330,14 @@
       esc(fbTournament()) + " &nbsp;" + brandHTML() + "</span></div>" +
       '<div class="g-body lineup-body">' + col("home") + col("away") + "</div></div></div>";
   }
-  function footballCardHTML() {
+  function footballCardHTML(forceColor) {
     var f = state.football, c = f.lastCard || { side: "home", player: "Player", color: "yellow", minute: "" };
+    if (forceColor) {
+      var match = null;
+      (f.cards || []).forEach(function (x) { if (x && x.color === forceColor) match = x; });
+      c = match || { side: c.side || "home", player: c.player || "Player",
+        color: forceColor, minute: c.minute || "" };
+    }
     var side = c.side === "away" ? "away" : "home";
     var color = c.color === "red" ? "red" : "yellow";
     var t = fbTeam(side);
@@ -5387,6 +5572,16 @@
 
   function footballGraphicHTML(g) {
     switch (g) {
+      case "intro": return dirIntroHTML("football");
+      case "goalScorer": return footballGoalScorerHTML();
+      case "yellowCard": return footballCardHTML("yellow");
+      case "redCard": return footballCardHTML("red");
+      case "summary": return footballSummaryHTML(false);
+      case "resultAnnouncement": return footballSummaryHTML(true);
+      case "potm": return footballPotmHTML();
+      case "topScorers": return footballTopScorersHTML();
+      case "pointsTable": return dirPointsHTML("football");
+      case "sponsorStrip": return dirSponsorHTML("football");
       case "matchup": return footballMatchupHTML();
       case "halftime": case "fulltime": case "final": return footballResultHTML(g);
       case "goal": return footballGoalHTML();
@@ -5450,6 +5645,60 @@
        (left), bowling team's logo by the bowler (right). Innings change /
        batting switch flips both logos with their teams automatically. */
     var batWhich = c.batting, bowlWhich = c.batting === "A" ? "B" : "A";
+    if (scorebugStyle() === "broadcast") {
+      /* Measured default bar: 95% wide, 31/38/31 — green score
+         segment, navy batters, navy bowler + this-over chips.
+         FOUR/SIX/WICKET marquee replaces the score segment. */
+      function bcBatterRow(b, out, isStriker, field) {
+        var badge = out ? ' <span class="out-badge">OUT</span>' : "";
+        if (hasOv("scorebug", field))
+          return '<div class="bc-row' + (out ? " out-row" : isStriker ? "" : " dim") +
+            '"><span class="nm">' + esc(ov("scorebug", field, "")) + "</span>" + badge + "</div>";
+        return '<div class="bc-row' + (out ? " out-row" : isStriker ? "" : " dim") + '">' +
+          (isStriker && !out ? '<span class="ydot">●</span>' : "") +
+          '<span class="nm">' + esc(b.name) + "</span>" + badge +
+          '<span class="fig">' + b.runs + ' <span class="balls">(' + b.balls + ")</span></span></div>";
+      }
+      var bcInfo = '<div class="ov-info-row">' +
+        '<span class="ov-left">' + live +
+          (need ? '<span class="ov-pill need">' + esc(need) + "</span>" : "") + "</span>" +
+        (promoText ? '<span class="ov-pill promo">' + esc(promoText) + "</span>"
+          : tournText ? '<span class="ov-pill tourn">' + esc(tournText) + "</span>"
+          : '<span class="ov-pill ghost" aria-hidden="true">.</span>') +
+        '<span class="bc-watermark">' + logoImgHTML(brandName() + " logo") +
+          "<span>" + esc(brandName()) + "</span></span></div>";
+      var evB = state.eventStyle !== "centre" ? eventActive() : null;
+      var scoreSeg;
+      if (evB) {
+        scoreSeg = marqueeSegHTML(evB);
+      } else {
+        var bcFace = '<span class="centre-face centre-brand-face" style="justify-content:flex-start">' +
+          teamLogoHTML(batWhich) +
+          '<span class="bc-abbr">' + esc(ov("scorebug","team",battingShort() || battingTeam())) + "</span>" +
+          '<span class="bc-big">' + esc(ov("scorebug","score",c.runs)) +
+            '<span class="wk">/' + c.wickets + "</span></span>" +
+          '<span class="bc-stack"><span class="bc-overs">' +
+            esc(ov("scorebug","overs",oversPlayedTotalStr() + " OV")) + "</span><br>" +
+            '<span class="bc-crr">CRR ' + crr(c.runs, c.balls) + "</span></span></span>";
+        scoreSeg = centreSegHTML("bc-score", bcFace);
+      }
+      var bcBug = '<div class="cbug broadcast">' + scoreSeg +
+        '<div class="bc-bats">' +
+          bcBatterRow(c.striker, strikerOut, true, "strikerLine") +
+          bcBatterRow(c.nonStriker, nonStrikerOut, false, "nonStrikerLine") +
+        "</div>" +
+        '<div class="bc-bowl">' +
+          '<div class="bc-row"><span class="ydot">●</span><span class="nm">' +
+            esc(ov("scorebug","bowlerName",c.bowler.name)) + "</span>" +
+            '<span class="fig">' + esc(ov("scorebug","bowlerFig",
+              c.bowler.wickets + "-" + c.bowler.runs + " (" + oversStr(c.bowler.balls) + ")")) +
+            "</span></div>" +
+          '<div class="bc-over"><span class="to-lbl">THIS OVER</span>' +
+            '<span class="bc-chips">' + (dots || '<span class="ball-dot ghost-dot">\u2022</span>') +
+            "</span></div>" +
+        "</div></div>";
+      return '<div class="ov-bottom bc-wrap cric">' + bcInfo + ticker + bcBug + "</div>";
+    }
     if (classic) {
       /* STYLE 2 CLASSIC (screenshot): logo | batters | centre score |
          bowler | logo. Exact live data, blue OUT, THIS OVER above, and
@@ -6245,9 +6494,392 @@
       "</div></div>";
   }
 
+  /* ===== DIRECTOR SCENES (collected: cricket 17 + football 14) =====
+     Every scene renders from live match data, themed by the skin.
+     Triggered from the Director sheet; Clear removes the graphic. */
+  function playerPhotoHTML(name) {
+    var photo = "";
+    var players = (state.app && state.app.players) || [];
+    players.forEach(function (pl) {
+      if (pl && pl.name === name && validLogo(pl.photo)) photo = pl.photo;
+    });
+    if (!photo) {
+      [state.football.homePlayers, state.football.awayPlayers].forEach(function (arr) {
+        (arr || []).forEach(function (pl) {
+          if (pl && pl.name === name && validLogo(pl.photo)) photo = pl.photo;
+        });
+      });
+    }
+    if (photo) return '<img class="dir-photo" src="' + esc(photo) + '" alt="' + esc(name) + '">';
+    var initials = String(name || "?").trim().split(/\s+/).slice(0, 2)
+      .map(function (w) { return w.charAt(0).toUpperCase(); }).join("") || "?";
+    return '<span class="dir-photo" aria-hidden="true">' + esc(initials) + "</span>";
+  }
+  function dirIntroHTML(sport) {
+    var comp, barA, barB, foot;
+    if (sport === "football") {
+      var f = state.football;
+      comp = fbTournament() || "Football Match";
+      barA = '<div class="dir-team-bar">' + fbLogoHTML("home") +
+        '<span class="dir-team-name">' + esc(f.home) + '</span>' +
+        '<span class="dir-team-short">' + esc(f.homeShort) + "</span></div>";
+      barB = '<div class="dir-team-bar">' + fbLogoHTML("away") +
+        '<span class="dir-team-name">' + esc(f.away) + '</span>' +
+        '<span class="dir-team-short">' + esc(f.awayShort) + "</span></div>";
+      foot = [f.venue, f.matchDate, f.matchTime, f.period].filter(Boolean).join(" • ");
+    } else {
+      var c = C(), L = leftWhich(), R = rightWhich();
+      comp = state.tournament || "Cricket Match";
+      barA = '<div class="dir-team-bar">' + teamLogoHTML(L) +
+        '<span class="dir-team-name">' + esc(teamNameOf(L)) + '</span>' +
+        '<span class="dir-team-short">' + esc(teamShortOf(L)) + "</span></div>";
+      barB = '<div class="dir-team-bar">' + teamLogoHTML(R) +
+        '<span class="dir-team-name">' + esc(teamNameOf(R)) + '</span>' +
+        '<span class="dir-team-short">' + esc(teamShortOf(R)) + "</span></div>";
+      foot = [c.venue, c.matchDate, c.matchTime, matchOversText(), tossSentence()]
+        .filter(Boolean).join(" • ");
+    }
+    return '<div class="dir-intro cric"><div class="dir-comp">' + esc(comp) + "</div>" +
+      barA + '<div class="dir-vs">VS ' + brandHTML() + "</div>" + barB +
+      (foot ? '<div class="dir-foot">' + esc(foot) + "</div>" : "") + "</div>";
+  }
+  function dirPanelHTML(label, rhs, innerHTML, footText) {
+    return '<div class="dir-panel-wrap cric"><div class="dir-panel">' +
+      '<div class="g-head"><span class="lbl">' + esc(label) + '</span><span class="rhs">' +
+      rhs + " &nbsp;" + brandHTML() + "</span></div>" +
+      '<div class="dir-rows">' + innerHTML + "</div>" +
+      (footText ? '<div class="g-foot"><span class="cell">' + esc(footText) + "</span></div>" : "") +
+      "</div></div>";
+  }
+  function dirPointsHTML(sport) {
+    var d = state.director || {};
+    var rows = (d.pointsRows || []).slice();
+    var title = d.pointsTitle || (sport === "football" ? fbTournament() : state.tournament) || "Points Table";
+    if (!rows.length) {
+      if (sport === "football") {
+        var f = state.football;
+        rows = [{ name: f.home, short: f.homeShort, color: f.homeColor, logo: f.homeLogo, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+                { name: f.away, short: f.awayShort, color: f.awayColor, logo: f.awayLogo, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }];
+      } else {
+        var c = C();
+        rows = [{ name: c.teamA, short: c.teamAShort, color: c.teamAColor, logo: c.teamALogo, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
+                { name: c.teamB, short: c.teamBShort, color: c.teamBColor, logo: c.teamBLogo, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }];
+      }
+    }
+    var cols = "3em 2.4em minmax(0,1fr) 3.2em 3.2em 3.2em 3.2em 4em 4.2em";
+    var html = '<div class="dir-row head" style="grid-template-columns:' + cols + '">' +
+      '<span class="num">#</span><span></span><span>Team</span>' +
+      '<span class="val">P</span><span class="val">W</span><span class="val">D</span>' +
+      '<span class="val">L</span><span class="val">' + (sport === "football" ? "GD" : "RF") +
+      '</span><span class="val">Pts</span></div>' +
+      rows.map(function (r, i) {
+        var logo = validLogo(r.logo)
+          ? '<img class="team-logo" src="' + esc(r.logo) + '" alt="">'
+          : '<span class="team-mono" style="background:' + esc(r.color || "#1d4ed8") + '">' +
+            esc(String(r.short || r.name).slice(0, 3).toUpperCase()) + "</span>";
+        return '<div class="dir-row" style="grid-template-columns:' + cols + '">' +
+          '<span class="num">' + (i + 1) + "</span>" + logo +
+          '<span class="nm">' + esc(r.name) + "</span>" +
+          '<span class="val">' + num(r.p) + '</span><span class="val">' + num(r.w) + "</span>" +
+          '<span class="val">' + num(r.d) + '</span><span class="val">' + num(r.l) + "</span>" +
+          '<span class="val">' + (sport === "football" ? (num(r.gf) - num(r.ga)) : num(r.gf)) + "</span>" +
+          '<span class="val hl">' + num(r.pts) + "</span></div>";
+      }).join("");
+    return dirPanelHTML("🏆 Points Table", esc(title), html,
+      sport === "football" ? "Win 3 pts • Draw 1 pt" : "Win 2 pts • Tie / No Result 1 pt");
+  }
+  function dirSponsorHTML(sport) {
+    var d = state.director || {};
+    var comp = sport === "football" ? fbTournament() : state.tournament;
+    var venue = sport === "football" ? state.football.venue : C().venue;
+    var txt = String(d.sponsorText || "").trim() || String(d.infoText || "").trim() ||
+      [comp, venue].filter(Boolean).join(" • ") || brandName();
+    var sub = String(d.infoText || "").trim() && String(d.sponsorText || "").trim()
+      ? String(d.infoText).trim() : comp;
+    var logo = validLogo(state.brandLogo)
+      ? '<img class="sp-logo" src="' + esc(state.brandLogo) + '" alt="Sponsor logo">'
+      : logoImgHTML(brandName() + " logo");
+    return '<div class="sponsor-strip cric">' + logo +
+      '<span class="sp-txt">' + esc(txt) + "</span>" +
+      (sub && sub !== txt ? '<span class="sp-sub">' + esc(sub) + "</span>" : "") +
+      brandHTML() + "</div>";
+  }
+  function dirPlayerCardHTML(label, name, sub, score, footCells) {
+    return '<div class="gcard-outer cric no-bug" style="width:72em"><div class="gcard">' +
+      '<div class="g-head"><span class="lbl">' + esc(label) + '</span><span class="rhs">' +
+      brandHTML() + "</span></div>" +
+      '<div class="g-body"><div class="dir-player">' + playerPhotoHTML(name) +
+      '<div class="dir-player-main"><div class="dir-player-name">' + esc(name || "—") + "</div>" +
+      '<div class="dir-player-sub">' + esc(sub || "") + "</div></div>" +
+      (score ? '<span class="g-score">' + esc(score) + "</span>" : "") +
+      "</div></div>" +
+      (footCells && footCells.length
+        ? '<div class="g-foot">' + footCells.map(function (x) {
+            return '<span class="cell">' + esc(x) + "</span>"; }).join("") + "</div>" : "") +
+      "</div></div>";
+  }
+  function cricketBattingCardHTML() {
+    var data = inningsData(), list = battingRows(data);
+    var cols = "minmax(0,1fr) 4em 4em 3.4em 3.4em 5em";
+    var html = '<div class="dir-row head" style="grid-template-columns:' + cols + '">' +
+      "<span>Batter</span>" + '<span class="val">R</span><span class="val">B</span>' +
+      '<span class="val">4s</span><span class="val">6s</span><span class="val">SR</span></div>' +
+      list.map(function (e) {
+        return '<div class="dir-row" style="grid-template-columns:' + cols + '">' +
+          '<span class="nm">' + esc(e.name) + (e.out ? "" : " *") +
+          (dismissalShort(e) ? "<small>" + esc(dismissalShort(e)) + "</small>" : "") + "</span>" +
+          '<span class="val hl">' + num(e.runs) + '</span><span class="val">' + num(e.balls) + "</span>" +
+          '<span class="val">' + num(e.fours) + '</span><span class="val">' + num(e.sixes) + "</span>" +
+          '<span class="val">' + sr(e.runs, e.balls) + "</span></div>";
+      }).join("") +
+      '<div class="dir-row" style="grid-template-columns:' + cols + '">' +
+      '<span class="nm">Extras</span><span class="val hl">' + num(data.extras) + "</span>" +
+      "<span></span><span></span><span></span><span></span></div>" +
+      '<div class="dir-row" style="grid-template-columns:' + cols + ';background:#07122E;color:#fff">' +
+      '<span class="nm">Total</span><span class="val hl">' + data.runs + "/" + data.wickets + "</span>" +
+      '<span class="val">' + inningsOversStr(data.balls) + " Ov</span><span></span><span></span><span></span></div>";
+    return dirPanelHTML("🏏 Batting Card",
+      teamLogoHTML(data.batWhich || whichOfTeamName(data.batTeam)) + esc(data.batTeam) +
+      " • " + esc(data.label), html, "CRR " + crr(data.runs, data.balls));
+  }
+  function cricketBowlingCardHTML() {
+    var data = inningsData();
+    var bowl = (data.bowling || []).filter(function (e) {
+      return num(e.balls) > 0 || num(e.runs) > 0 || num(e.wickets) > 0;
+    });
+    if (!bowl.length) bowl = [C().bowler];
+    var cols = "minmax(0,1fr) 4.5em 3.4em 4em 3.4em 5em";
+    var html = '<div class="dir-row head" style="grid-template-columns:' + cols + '">' +
+      "<span>Bowler</span>" + '<span class="val">O</span><span class="val">M</span>' +
+      '<span class="val">R</span><span class="val">W</span><span class="val">Econ</span></div>' +
+      bowl.map(function (e) {
+        return '<div class="dir-row" style="grid-template-columns:' + cols + '">' +
+          '<span class="nm">' + esc(e.name) + "</span>" +
+          '<span class="val">' + oversStr(e.balls) + '</span><span class="val">' + num(e.maidens) + "</span>" +
+          '<span class="val">' + num(e.runs) + '</span><span class="val hl">' + num(e.wickets) + "</span>" +
+          '<span class="val">' + econ(e.runs, e.balls) + "</span></div>";
+      }).join("");
+    return dirPanelHTML("🔴 Bowling Card",
+      teamLogoHTML(data.bowlWhich || whichOfTeamName(data.bowlTeam)) + esc(data.bowlTeam) +
+      " • " + esc(data.label), html,
+      data.batTeam + " " + data.runs + "/" + data.wickets + " (" + inningsOversStr(data.balls) + " Ov)");
+  }
+  function fallOfWicketsHTML() {
+    var c = C(), data = inningsData();
+    var outs = (data.batting || []).filter(function (e) { return e.out; })
+      .slice().sort(function (a, b) {
+        return (num(a.fallWicket) || 99) - (num(b.fallWicket) || 99);
+      });
+    var cols = "3.4em minmax(0,1fr) 6em 6em";
+    var html = '<div class="dir-row head" style="grid-template-columns:' + cols + '">' +
+      '<span class="num">Wkt</span><span>Batter</span>' +
+      '<span class="val">Score</span><span class="val">Over</span></div>' +
+      (outs.length ? outs.map(function (e, i) {
+        return '<div class="dir-row" style="grid-template-columns:' + cols + '">' +
+          '<span class="num">' + (num(e.fallWicket) || (i + 1)) + "</span>" +
+          '<span class="nm">' + esc(e.name) + " " + num(e.runs) + " (" + num(e.balls) + ")" +
+          (dismissalShort(e) ? "<small>" + esc(dismissalShort(e)) + "</small>" : "") + "</span>" +
+          '<span class="val hl">' + (e.fallScore !== undefined && e.fallScore !== null
+            ? num(e.fallScore) + "/" + (num(e.fallWicket) || (i + 1)) : "—") + "</span>" +
+          '<span class="val">' + esc(e.fallOver || "—") + "</span></div>";
+      }).join("")
+      : '<div class="dir-row" style="grid-template-columns:' + cols + '">' +
+        '<span class="num">—</span><span class="nm">No wicket yet — ' +
+        esc(c.striker.name) + " " + num(c.striker.runs) + "* • " +
+        esc(c.nonStriker.name) + " " + num(c.nonStriker.runs) + "*</span>" +
+        '<span class="val hl">' + c.runs + "/0</span>" +
+        '<span class="val">' + oversStr(c.balls) + "</span></div>");
+    return dirPanelHTML("🔴 Fall of Wickets",
+      teamLogoHTML(data.batWhich || whichOfTeamName(data.batTeam)) + esc(data.batTeam),
+      html, data.batTeam + " " + data.runs + "/" + data.wickets +
+      " (" + inningsOversStr(data.balls) + " Ov)");
+  }
+  function topPerformersHTML() {
+    var bats = [], bowls = [];
+    function scanBat(entries, team) {
+      (entries || []).forEach(function (e) {
+        if (e.batted || num(e.runs) > 0 || num(e.balls) > 0)
+          bats.push({ name: e.name, team: team, runs: num(e.runs), balls: num(e.balls),
+            fours: num(e.fours), sixes: num(e.sixes) });
+      });
+    }
+    function scanBowl(entries, team) {
+      (entries || []).forEach(function (e) {
+        if (num(e.balls) > 0)
+          bowls.push({ name: e.name, team: team, wickets: num(e.wickets),
+            runs: num(e.runs), balls: num(e.balls) });
+      });
+    }
+    (C().archives || []).forEach(function (a) {
+      scanBat(a.batting, a.batTeam); scanBowl(a.bowling, a.bowlTeam);
+    });
+    scanBat(C().battingCard, battingTeam()); scanBowl(C().bowlingCard, bowlingTeam());
+    bats.sort(function (a, b) { return b.runs - a.runs || a.balls - b.balls; });
+    bowls.sort(function (a, b) {
+      return b.wickets - a.wickets || econ(a.runs, a.balls) - econ(b.runs, b.balls);
+    });
+    function col(title, rows, fmt) {
+      return "<div>" + '<div class="dir-col-head">' + esc(title) + "</div>" +
+        (rows.length ? rows.slice(0, 4).map(function (r, i) {
+          return '<div class="dir-row" style="grid-template-columns:2.6em minmax(0,1fr) auto">' +
+            '<span class="num">' + (i + 1) + '</span><span class="nm">' + esc(r.name) +
+            "<small>" + esc(r.team || "") + "</small></span>" +
+            '<span class="val hl">' + esc(fmt(r)) + "</span></div>";
+        }).join("") : '<div class="dir-row"><span class="nm">—</span></div>') + "</div>";
+    }
+    var html = '<div class="dir-cols">' +
+      col("🏏 Top Batters", bats, function (r) {
+        return r.runs + " (" + r.balls + ")"; }) +
+      col("🔴 Top Bowlers", bowls, function (r) {
+        return r.wickets + "/" + r.runs; }) + "</div>";
+    return dirPanelHTML("⭐ Top Performers", esc(state.tournament || ""), html,
+      battingTeam() + " " + C().runs + "/" + C().wickets + " • " + C().innings);
+  }
+  function inningsBreakHTML() {
+    var c = C(), data = inningsData(), best = bestBatting();
+    var targetLine = hasTarget()
+      ? battingTeam() + " need " + Math.max(0, num(c.target) - c.runs) +
+        " off " + ballsLeft() + " balls"
+      : "Target " + (num(data.runs) + 1) + " — " + bowlingTeam() + " to chase";
+    return gcard("no-bug", "⏸️ Innings Break",
+      teamLogoHTML(data.batWhich || whichOfTeamName(data.batTeam)) + esc(data.label) +
+      " &nbsp;" + brandHTML(),
+      '<span class="g-main">' + esc(data.batTeam) + '</span><span class="g-divider"></span>' +
+      '<span class="g-score">' + data.runs + "/" + data.wickets + "</span>",
+      [inningsOversStr(data.balls) + " Overs", targetLine,
+       best ? "Top: " + best.name + " " + best.runs + " (" + best.balls + ")" : "CRR " + crr(data.runs, data.balls)],
+      "inningsBreak");
+  }
+  function nextBatterHTML() {
+    var c = C();
+    var card = c.battingCard || [];
+    var next = null, pos = 0;
+    card.forEach(function (e, i) {
+      if (!next && !e.out && !e.batted && e.name !== c.striker.name &&
+          e.name !== c.nonStriker.name) { next = e; pos = i + 1; }
+    });
+    if (!next) {
+      return dirPlayerCardHTML("🏏 Next Batter", c.striker.name,
+        battingTeam() + " • at the crease", c.striker.runs + " (" + c.striker.balls + ")",
+        ["All batters used / at crease", battingTeam() + " " + c.runs + "/" + c.wickets]);
+    }
+    return dirPlayerCardHTML("🏏 Next Batter", next.name,
+      battingTeam() + " • Batting #" + pos, "#" + pos,
+      [battingTeam() + " " + c.runs + "/" + c.wickets + " (" + oversStr(c.balls) + " Ov)",
+       c.striker.name + " " + c.striker.runs + "* • " + c.nonStriker.name + " " + c.nonStriker.runs + "*"]);
+  }
+  function footballScorers() {
+    var map = {}, list = [];
+    (state.football.timeline || []).forEach(function (e) {
+      if (!e || e.type !== "goal" || !e.player) return;
+      var key = e.side + "|" + e.player;
+      if (!map[key]) { map[key] = { name: e.player, side: e.side, goals: 0, minutes: [] }; list.push(map[key]); }
+      map[key].goals++; if (e.minute) map[key].minutes.push(e.minute);
+    });
+    list.sort(function (a, b) { return b.goals - a.goals || a.name.localeCompare(b.name); });
+    return list;
+  }
+  function footballTopScorersHTML() {
+    var f = state.football, scorers = footballScorers();
+    var cols = "3.4em 2.4em minmax(0,1fr) 5em";
+    var html = '<div class="dir-row head" style="grid-template-columns:' + cols + '">' +
+      '<span class="num">#</span><span></span><span>Scorer</span><span class="val">Goals</span></div>' +
+      (scorers.length ? scorers.slice(0, 8).map(function (r, i) {
+        return '<div class="dir-row" style="grid-template-columns:' + cols + '">' +
+          '<span class="num">' + (i + 1) + "</span>" + fbLogoHTML(r.side) +
+          '<span class="nm">' + esc(r.name) + "<small>" +
+          esc(fbTeam(r.side).name + (r.minutes.length ? " • " + r.minutes.join(", ") : "")) +
+          '</small></span><span class="val hl">⚽ ' + r.goals + "</span></div>";
+      }).join("")
+      : '<div class="dir-row" style="grid-template-columns:' + cols + '">' +
+        '<span class="num">—</span><span></span><span class="nm">No goal yet</span>' +
+        '<span class="val">0</span></div>');
+    return dirPanelHTML("⚽ Top Scorers", esc(fbTournament() || ""), html,
+      f.home + " " + f.homeScore + " – " + f.awayScore + " " + f.away + " • " + fbEffectivePeriod());
+  }
+  function footballSummaryHTML(resultOnly) {
+    var f = state.football, scorers = footballScorers();
+    var scorerLine = scorers.length
+      ? scorers.map(function (r) {
+          return r.name + (r.goals > 1 ? " ×" + r.goals : "") +
+            (r.minutes.length ? " " + r.minutes.join(",") : "");
+        }).join(" • ")
+      : "No goals yet";
+    var label = resultOnly ? "🏆 Result Announcement" : "📋 Match Summary";
+    return '<div class="gcard-outer fb-outer cric"><div class="gcard">' +
+      '<div class="g-head"><span class="lbl">' + esc(label) + '</span><span class="rhs">' +
+      esc(fbTournament()) + " &nbsp;" + brandHTML() + "</span></div>" +
+      '<div class="g-body fb-result-body">' + fbResultSideHTML("home") +
+      '<div class="fb-mid"><div class="fb-big-score">' + num(f.homeScore) +
+      '<span class="dash">–</span>' + num(f.awayScore) + "</div>" +
+      '<div class="fb-phase">' + esc(fbEffectivePeriod()) + "</div>" +
+      (resultOnly ? '<div class="fb-win-line">' + esc(fbWinnerLine()) + "</div>" : "") +
+      "</div>" + fbResultSideHTML("away") + "</div>" +
+      '<div class="g-foot"><span class="cell">⚽ ' + esc(scorerLine) + "</span>" +
+      '<span class="cell">🟨 ' + ((f.cards || []).filter(function (x) { return x.color === "yellow"; }).length) +
+      " • 🟥 " + ((f.cards || []).filter(function (x) { return x.color === "red"; }).length) +
+      "</span></div></div></div>";
+  }
+  function footballPotmHTML() {
+    var f = state.football, scorers = footballScorers();
+    var top = scorers[0];
+    var name = top ? top.name : ((f.homePlayers || []).filter(function (p) { return p.playing !== false; })[0] || {}).name || f.home;
+    var side = top ? top.side : "home";
+    return dirPlayerCardHTML("⭐ Player of the Match", name,
+      fbTeam(side).name + " • " + fbTournament(),
+      top ? "⚽ " + top.goals : f.homeScore + "–" + f.awayScore,
+      [f.home + " " + f.homeScore + " – " + f.awayScore + " " + f.away,
+       top && top.minutes.length ? "Goal: " + top.minutes.join(", ") : fbEffectivePeriod()]);
+  }
+  function footballGoalScorerHTML() {
+    var f = state.football, g = f.goal || {};
+    var last = null;
+    (f.timeline || []).forEach(function (e) { if (e && e.type === "goal") last = e; });
+    var side = (last && last.side) || g.side || "home";
+    var scorer = (last && last.player) || g.scorer || fbTeam(side).name;
+    var minute = (last && last.minute) || g.minute || "";
+    var sk = state.skin || {};
+    return '<div class="goal-lower cric" style="--gl-bg:' + esc(sk.bg || "#0A1633") +
+      ";--gl-accent:" + esc(sk.accent || "#F5B301") + '">' +
+      '<div class="gl-edge"></div>' + fbLogoHTML(side) +
+      '<div class="gl-main"><div class="gl-label">⚽ GOAL SCORER</div>' +
+      '<div class="gl-scorer">' + esc(scorer) + "</div>" +
+      '<div class="gl-sub">' + esc(plainJoinFb([fbTeam(side).name, minute,
+        f.homeShort + " " + f.homeScore + " – " + f.awayScore + " " + f.awayShort])) +
+      '</div></div><div class="gl-brand">' + brandHTML() + "</div></div>";
+  }
+
   function graphicHTML(g, opts) {
     var c = C();
     switch (g) {
+      case "intro": return dirIntroHTML("cricket");
+      case "tossResult": return tossGraphicHTML();
+      case "batterIntro":
+        return dirPlayerCardHTML("🏏 Batter Intro", c.striker.name,
+          battingTeam() + " • Striker", c.striker.runs + " (" + c.striker.balls + ")",
+          [c.striker.fours + " Fours", c.striker.sixes + " Sixes",
+           "SR " + sr(c.striker.runs, c.striker.balls)]);
+      case "nextBatter": return nextBatterHTML();
+      case "bowlerIntro":
+        return dirPlayerCardHTML("🔴 Bowler Intro", c.bowler.name,
+          bowlingTeam() + " • Bowling", c.bowler.wickets + "-" + c.bowler.runs,
+          [oversStr(c.bowler.balls) + " Overs", c.bowler.maidens + " Maidens",
+           "Econ " + econ(c.bowler.runs, c.bowler.balls)]);
+      case "battingCard": return cricketBattingCardHTML();
+      case "bowlingCard": return cricketBowlingCardHTML();
+      case "inningsBreak": return inningsBreakHTML();
+      case "resultAnnouncement": {
+        var endInfo2 = matchEndInfo();
+        return gcard("no-bug", "🏆 Result Announcement",
+          teamLogoHTML(leftWhich()) + teamLogoHTML(rightWhich()) + esc(state.tournament) + " &nbsp;" + brandHTML(),
+          '<span class="g-main">' + esc(autoResult()) + "</span>",
+          endInfo2 ? matchEndFootCells(endInfo2).map(esc)
+            : [inningsLine() || esc(state.tournament)], "summary");
+      }
+      case "fallWickets": return fallOfWicketsHTML();
+      case "topPerformers": return topPerformersHTML();
+      case "pointsTable": return dirPointsHTML("cricket");
+      case "sponsorStrip": return dirSponsorHTML("cricket");
       case "matchup": return matchupHTML();
       case "preview": {
         var L = leftWhich(), R = rightWhich();
@@ -6354,7 +6986,7 @@
   }
   function tossGraphicHTML() {
     var c = C(), winner = tossWinner(), decision = tossDecision();
-    var label = ov("lower-toss", "label", "🏆 Toss");
+    var label = ov("lower-toss", "label", "🏆 Toss Result");
     var overrideText = hasOv("lower-toss", "text") ? ov("lower-toss", "text", "") : "";
     var sentence = overrideText || tossSentence();
     var decisionHTML = decision
@@ -6444,8 +7076,8 @@
   }
 
   /* ---------- full overlay composition (preview + OBS identical) ---------- */
-  var FULL_PANELS = { xi: 1, scorecard: 1 };
-  var NO_BUG_CARDS = { matchup: 1, preview: 1, details: 1, summary: 1, inningsSummary: 1, potm: 1, nextMatch: 1, commentary: 1, stream: 1, guests: 1 };
+  var FULL_PANELS = { xi: 1, scorecard: 1, battingCard: 1, bowlingCard: 1, fallWickets: 1, topPerformers: 1, pointsTable: 1 };
+  var NO_BUG_CARDS = { matchup: 1, preview: 1, details: 1, summary: 1, inningsSummary: 1, potm: 1, nextMatch: 1, commentary: 1, stream: 1, guests: 1, intro: 1, tossResult: 1, inningsBreak: 1, resultAnnouncement: 1, sponsorStrip: 1 };
   /* LED stadium scoreboard (?mode=led): huge readable score, same
      synced state + no-flicker adopt path as the OBS overlay. */
   function ledHTML() {
@@ -6495,10 +7127,12 @@
   }
   function marqueeSegHTML(ev) {
     var word = ev.type === "four" ? "FOUR" : ev.type === "six" ? "SIX" : "WICKET";
-    var green = ev.type !== "wicket" || state.eventStyle === "marquee-green";
+    /* measured display animation: bright green for FOUR, SIX and
+       WICKET alike; repeated outlined word, ONE solid white word */
+    var green = true;
     var items = "";
     for (var i = 0; i < 8; i++) {
-      items += '<span class="mq-word' + (i % 2 ? " solid" : " outline") + '">' + word + "</span>";
+      items += '<span class="mq-word' + (i === 2 ? " solid" : " outline") + '">' + word + "</span>";
     }
     return '<div class="ev-marquee ' + (green ? "mq-green" : "mq-red") + '" aria-label="' + word + '">' +
       '<div class="mq-track">' + items + items + "</div></div>";
@@ -6513,10 +7147,11 @@
           (fg === "goal" ? ":" + (state.football.goal.id || "") + ":" + fbGoalPhase() : "") +
           (fg === "card" && state.football.lastCard ? ":" + (state.football.lastCard.id || "") : ""),
         footballGraphicHTML(fg));
-      var fbNoBug = { matchup: 1, halftime: 1, fulltime: 1, penalty: 1, final: 1, commentary: 1, stream: 1, guests: 1, nextMatch: 1 };
+      var fbNoBug = { matchup: 1, halftime: 1, fulltime: 1, penalty: 1, final: 1, commentary: 1, stream: 1, guests: 1, nextMatch: 1, intro: 1, lineup: 1, summary: 1, resultAnnouncement: 1, potm: 1, topScorers: 1, pointsTable: 1 };
       if (state.football.scorebugVisible !== false && !fbNoBug[fg])
         fhtml += wrapPlace("football", "scorebug", "bug:football",
-          '<div class="bug-wrap pos-' + esc(state.position || "top-left") + '">' +
+          '<div class="bug-wrap" style="left:' + num(state.football.bugX === undefined ? 5 : state.football.bugX) +
+            "%;top:" + num(state.football.bugY === undefined ? 5 : state.football.bugY) + '%">' +
           footballBugHTML() + "</div>", "z-fbbug");
       return skinWrap(fhtml);
     }
@@ -7988,8 +8623,10 @@
           "<small>বেগুনি বার • মাঝখানে Live Nexa Logo • FOUR/SIX/WICKET মাঝে</small></button>" +
         '<button class="gfx-btn" type="button" data-scorebug-style="classic">Style 2 — Classic' +
           "<small>বামে Logo + দুই Batter • মাঝে Team Score + Overs + Run Rate • ডানে Bowler + Logo</small></button>" +
+        '<button class="gfx-btn" type="button" data-scorebug-style="broadcast">Style 3 — Broadcast (Default)' +
+          "<small>সবুজ Score • নেভি Batter/Bowler • This Over chips • FOUR/SIX/WICKET marquee</small></button>" +
       "</div>" +
-      '<p class="sect-hint" style="margin-top:8px">দুই Style-এই স্কোর Auto, <b>THIS OVER</b> উপরে, Out Batter নীল, আর <b>FOUR / SIX / WICKET</b> অ্যানিমেশন মাঝের সেগমেন্টেই উঠবে।</p></div>';
+      '<p class="sect-hint" style="margin-top:8px">সব Style-এই স্কোর Auto, <b>THIS OVER</b> উপরে, Out Batter নীল, আর <b>FOUR / SIX / WICKET</b> অ্যানিমেশন মাঝের সেগমেন্টেই উঠবে।</p></div>';
     updatePlaceControlStates();
   }
   function openEdit(kind, key) {
@@ -9525,8 +10162,10 @@
       var wasBowlerWicket = p.bowlerWicket != null ? !!p.bowlerWicket
         : pendingOutEnd() === "striker";
       var isBowlerWicket = end === "striker";
+      var fallKeep = null;
       (cc.battingCard || []).forEach(function (e) {
-        if (e.name === p.name) { e.out = false; e.outBy = ""; e.outType = ""; }
+        if (e.name === p.name) { fallKeep = { s: e.fallScore, w: e.fallWicket, o: e.fallOver };
+          e.out = false; e.outBy = ""; e.outType = ""; delete e.fallScore; delete e.fallWicket; delete e.fallOver; }
       });
       var entry = null;
       (cc.battingCard || []).forEach(function (e) { if (e.name === target.name) entry = e; });
@@ -9534,6 +10173,9 @@
         entry.out = true;
         entry.outBy = isBowlerWicket ? cc.bowler.name : "";
         entry.outType = isBowlerWicket ? "" : "Run Out";
+        if (fallKeep && fallKeep.s !== undefined) {
+          entry.fallScore = fallKeep.s; entry.fallWicket = fallKeep.w; entry.fallOver = fallKeep.o;
+        }
       }
       if (isBowlerWicket !== wasBowlerWicket) {
         cc.bowler.wickets = Math.max(0, num(cc.bowler.wickets) +
@@ -11718,7 +12360,7 @@
       fireEvent("wicket", "WICKET!", outName + " out  •  " + battingTeam() + " " + c.runs + "/" + c.wickets);
       syncBatterCard("striker"); syncBatterCard("nonStriker");
       var outEntry = c.battingCard[c.strikerIdx];
-      if (outEntry) { outEntry.out = true; outEntry.outBy = c.bowler.name; outEntry.outType = ""; }
+      if (outEntry) { outEntry.out = true; outEntry.outBy = c.bowler.name; outEntry.outType = ""; outEntry.fallScore = c.runs; outEntry.fallWicket = c.wickets; outEntry.fallOver = oversStr(c.balls); }
       syncBowlerCard();
       /* OUT ব্যাটসম্যান নীল হয়ে Striker জায়গাতেই থাকবে — New Batter
          Select/Confirm না করা পর্যন্ত নাম বদলাবে না। আগে বেছে রাখা
@@ -11894,8 +12536,8 @@
     if (e.target && e.target.id === "placeResetBtn") { setPlacement("default", 100); return; }
     var styleBtn = e.target.closest ? e.target.closest("[data-scorebug-style]") : null;
     if (styleBtn) {
-      var style = styleBtn.getAttribute("data-scorebug-style") === "classic"
-        ? "classic" : "nexa";
+      var style = ["classic","broadcast"].indexOf(styleBtn.getAttribute("data-scorebug-style")) >= 0
+        ? styleBtn.getAttribute("data-scorebug-style") : "nexa";
       if (scorebugStyle() !== style) {
         mutate(function () { C().scorebugStyle = style; });
         /* EDIT boxes mirror the chosen style's screen layout */
@@ -13456,20 +14098,20 @@
   var THEMES = [
     /* Cricket — sob UNLOCKED */
     { id:"nexa", name:"Live Nexa Signature", sport:"cricket", style:"nexa", shape:"angled", theme:"#3d0f7a", accent:"#ff4fd8", accent2:"#22d3ee", bg:"#2b0a63", bg2:"#5b21b6", fg:"#ffffff", bar:"#ffffff", barFg:"#1d0b45", desc:"Live Nexa purple centre bug" },
-    { id:"tv-broadcast", name:"TV Broadcast", sport:"cricket", style:"classic", shape:"classic", theme:"#0b2a5b", accent:"#16a34a", accent2:"#fbbf24", bg:"#0b2a5b", bg2:"#14532d", fg:"#ffffff", bar:"#ffffff", barFg:"#0b1e3a", desc:"White/navy/green bottom bar" },
-    { id:"pace", name:"Pace", sport:"cricket", style:"nexa", shape:"angled", theme:"#071a3a", accent:"#38bdf8", accent2:"#2563eb", bg:"#071a3a", bg2:"#0c2d63", fg:"#ffffff", bar:"#0a1f44", barFg:"#ffffff", desc:"Dark navy electric blue angled" },
-    { id:"claw", name:"Claw", sport:"cricket", style:"nexa", shape:"slash", theme:"#1c1917", accent:"#f97316", accent2:"#dc2626", bg:"#1c1917", bg2:"#431407", fg:"#ffffff", bar:"#292524", barFg:"#ffffff", desc:"Charcoal orange/red slash" },
-    { id:"godhuli", name:"Godhuli Dusk", sport:"cricket", style:"nexa", shape:"rounded", theme:"#4a0e18", accent:"#f59e0b", accent2:"#fb7185", bg:"#4a0e18", bg2:"#7f1d2d", fg:"#fff7ed", bar:"#fff7ed", barFg:"#4a0e18", desc:"Maroon amber dusk rounded" },
-    { id:"canopy", name:"Canopy", sport:"cricket", style:"nexa", shape:"rounded", theme:"#052e22", accent:"#a3e635", accent2:"#22c55e", bg:"#052e22", bg2:"#065f46", fg:"#ffffff", bar:"#ecfcc5", barFg:"#052e22", desc:"Deep green lime" },
-    { id:"ridge", name:"Ridge", sport:"cricket", style:"classic", shape:"slash", theme:"#334155", accent:"#94a3b8", accent2:"#38bdf8", bg:"#1e293b", bg2:"#475569", fg:"#ffffff", bar:"#f1f5f9", barFg:"#1e293b", desc:"Slate blue-grey diagonal" },
-    { id:"derby", name:"Derby Split", sport:"cricket", style:"nexa", shape:"split", theme:"#7f1d1d", accent:"#dc2626", accent2:"#2563eb", bg:"#111827", bg2:"#1e3a8a", fg:"#ffffff", bar:"#ffffff", barFg:"#111827", desc:"Red vs blue split" },
-    { id:"crossfire", name:"Crossfire", sport:"cricket", style:"nexa", shape:"slash", theme:"#0f172a", accent:"#22d3ee", accent2:"#e879f9", bg:"#0f172a", bg2:"#312e81", fg:"#ffffff", bar:"#111827", barFg:"#ffffff", desc:"Navy cyan/magenta esports streaks" },
-    { id:"crease", name:"Crease Classic", sport:"cricket", style:"classic", shape:"classic", theme:"#14532d", accent:"#b45309", accent2:"#166534", bg:"#14532d", bg2:"#052e22", fg:"#fefce8", bar:"#fefce8", barFg:"#14532d", desc:"Cream/deep green classic" },
-    { id:"crystal", name:"Crystal Glass", sport:"cricket", style:"classic", shape:"glass", theme:"#155e75", accent:"#67e8f9", accent2:"#a5f3fc", bg:"#155e75", bg2:"#0e7490", fg:"#ffffff", bar:"#ffffff", barFg:"#164e63", desc:"Glass frosted icy" },
-    { id:"loft", name:"Loft Sky", sport:"cricket", style:"classic", shape:"light", theme:"#0284c7", accent:"#f59e0b", accent2:"#38bdf8", bg:"#0284c7", bg2:"#38bdf8", fg:"#ffffff", bar:"#ffffff", barFg:"#0c4a6e", desc:"Sky blue white light" },
-    { id:"titas", name:"Titas Wave", sport:"cricket", style:"nexa", shape:"rounded", theme:"#134e4a", accent:"#2dd4bf", accent2:"#0ea5e9", bg:"#134e4a", bg2:"#0f766e", fg:"#ffffff", bar:"#ccfbf1", barFg:"#134e4a", desc:"Teal wave" },
-    { id:"flick", name:"Flick T20", sport:"cricket", style:"nexa", shape:"angled", theme:"#581c87", accent:"#ec4899", accent2:"#a855f7", bg:"#581c87", bg2:"#86198f", fg:"#ffffff", bar:"#fdf4ff", barFg:"#581c87", desc:"Purple pink T20" },
-    { id:"willow", name:"Willow", sport:"cricket", style:"classic", shape:"classic", theme:"#78350f", accent:"#d97706", accent2:"#92400e", bg:"#78350f", bg2:"#451a03", fg:"#fffbeb", bar:"#fffbeb", barFg:"#451a03", desc:"Wood amber brown cream" },
+    { id:"tv-broadcast", name:"TV Broadcast", sport:"cricket", style:"broadcast", shape:"classic", theme:"#0b2a5b", accent:"#16a34a", accent2:"#fbbf24", bg:"#0b2a5b", bg2:"#14532d", fg:"#ffffff", bar:"#ffffff", barFg:"#0b1e3a", desc:"White/navy/green bottom bar" },
+    { id:"pace", name:"Pace", sport:"cricket", style:"broadcast", shape:"angled", theme:"#071a3a", accent:"#38bdf8", accent2:"#2563eb", bg:"#071a3a", bg2:"#0c2d63", fg:"#ffffff", bar:"#0a1f44", barFg:"#ffffff", desc:"Dark navy electric blue angled" },
+    { id:"claw", name:"Claw", sport:"cricket", style:"broadcast", shape:"slash", theme:"#1c1917", accent:"#f97316", accent2:"#dc2626", bg:"#1c1917", bg2:"#431407", fg:"#ffffff", bar:"#292524", barFg:"#ffffff", desc:"Charcoal orange/red slash" },
+    { id:"godhuli", name:"Godhuli Dusk", sport:"cricket", style:"broadcast", shape:"rounded", theme:"#4a0e18", accent:"#f59e0b", accent2:"#fb7185", bg:"#4a0e18", bg2:"#7f1d2d", fg:"#fff7ed", bar:"#fff7ed", barFg:"#4a0e18", desc:"Maroon amber dusk rounded" },
+    { id:"canopy", name:"Canopy", sport:"cricket", style:"broadcast", shape:"rounded", theme:"#052e22", accent:"#a3e635", accent2:"#22c55e", bg:"#052e22", bg2:"#065f46", fg:"#ffffff", bar:"#ecfcc5", barFg:"#052e22", desc:"Deep green lime" },
+    { id:"ridge", name:"Ridge", sport:"cricket", style:"broadcast", shape:"slash", theme:"#334155", accent:"#94a3b8", accent2:"#38bdf8", bg:"#1e293b", bg2:"#475569", fg:"#ffffff", bar:"#f1f5f9", barFg:"#1e293b", desc:"Slate blue-grey diagonal" },
+    { id:"derby", name:"Derby Split", sport:"cricket", style:"broadcast", shape:"split", theme:"#7f1d1d", accent:"#dc2626", accent2:"#2563eb", bg:"#111827", bg2:"#1e3a8a", fg:"#ffffff", bar:"#ffffff", barFg:"#111827", desc:"Red vs blue split" },
+    { id:"crossfire", name:"Crossfire", sport:"cricket", style:"broadcast", shape:"slash", theme:"#0f172a", accent:"#22d3ee", accent2:"#e879f9", bg:"#0f172a", bg2:"#312e81", fg:"#ffffff", bar:"#111827", barFg:"#ffffff", desc:"Navy cyan/magenta esports streaks" },
+    { id:"crease", name:"Crease Classic", sport:"cricket", style:"broadcast", shape:"classic", theme:"#14532d", accent:"#b45309", accent2:"#166534", bg:"#14532d", bg2:"#052e22", fg:"#fefce8", bar:"#fefce8", barFg:"#14532d", desc:"Cream/deep green classic" },
+    { id:"crystal", name:"Crystal Glass", sport:"cricket", style:"broadcast", shape:"glass", theme:"#155e75", accent:"#67e8f9", accent2:"#a5f3fc", bg:"#155e75", bg2:"#0e7490", fg:"#ffffff", bar:"#ffffff", barFg:"#164e63", desc:"Glass frosted icy" },
+    { id:"loft", name:"Loft Sky", sport:"cricket", style:"broadcast", shape:"light", theme:"#0284c7", accent:"#f59e0b", accent2:"#38bdf8", bg:"#0284c7", bg2:"#38bdf8", fg:"#ffffff", bar:"#ffffff", barFg:"#0c4a6e", desc:"Sky blue white light" },
+    { id:"titas", name:"Titas Wave", sport:"cricket", style:"broadcast", shape:"rounded", theme:"#134e4a", accent:"#2dd4bf", accent2:"#0ea5e9", bg:"#134e4a", bg2:"#0f766e", fg:"#ffffff", bar:"#ccfbf1", barFg:"#134e4a", desc:"Teal wave" },
+    { id:"flick", name:"Flick T20", sport:"cricket", style:"broadcast", shape:"angled", theme:"#581c87", accent:"#ec4899", accent2:"#a855f7", bg:"#581c87", bg2:"#86198f", fg:"#ffffff", bar:"#fdf4ff", barFg:"#581c87", desc:"Purple pink T20" },
+    { id:"willow", name:"Willow", sport:"cricket", style:"broadcast", shape:"classic", theme:"#78350f", accent:"#d97706", accent2:"#92400e", bg:"#78350f", bg2:"#451a03", fg:"#fffbeb", bar:"#fffbeb", barFg:"#451a03", desc:"Wood amber brown cream" },
     /* Football — sob UNLOCKED */
     { id:"sky-broadcast", name:"Sky Broadcast", sport:"football", style:"nexa", shape:"angled", theme:"#0b2a5b", accent:"#38bdf8", accent2:"#fbbf24", bg:"#0b2a5b", bg2:"#1d4ed8", fg:"#ffffff", bar:"#ffffff", barFg:"#0b1e3a", desc:"Navy/white bug top-left" },
     { id:"center-spot", name:"Center Spot", sport:"football", style:"nexa", shape:"rounded", theme:"#14532d", accent:"#a3e635", accent2:"#ffffff", bg:"#14532d", bg2:"#166534", fg:"#ffffff", bar:"#ffffff", barFg:"#14532d", desc:"Centred green" },
@@ -13553,6 +14195,7 @@
     e.theme = th.theme; e.accent = th.accent;
     e.skin = skinOf(th);
     e.eventStyle = cur.eventStyle || "marquee";
+    e.director = LN.clone(cur.director || e.director);
     e.sport = m.sport;
     var hp = homePlayers || [], ap = awayPlayers || [];
     if (m.sport === "cricket") {
@@ -13621,8 +14264,8 @@
       f.penalty = { active: false, finished: false, skipped: false, winner: "",
         shotsHome: ["inactive","inactive","inactive","inactive","inactive"],
         shotsAway: ["inactive","inactive","inactive","inactive","inactive"] };
-      f.homePlayers = hp.map(function (p) { return { name: p.name, jersey: p.jersey || "", role: p.role || "MID", playing: p.playing !== false }; });
-      f.awayPlayers = ap.map(function (p) { return { name: p.name, jersey: p.jersey || "", role: p.role || "MID", playing: p.playing !== false }; });
+      f.homePlayers = hp.map(function (p) { return { name: p.name, jersey: p.jersey || "", role: p.role || "MID", photo: p.photo || "", playing: p.playing !== false }; });
+      f.awayPlayers = ap.map(function (p) { return { name: p.name, jersey: p.jersey || "", role: p.role || "MID", photo: p.photo || "", playing: p.playing !== false }; });
       f.timeline = [];
     }
     return e;
@@ -14925,11 +15568,11 @@
       '<div class="ln-card"><h3>🎉 Event display animation</h3>' +
       '<p style="color:var(--ln-muted);margin:0 0 10px">FOUR / SIX / WICKET scorebar-er bam dike boro marquee segment-e scroll hobe. Football GOAL navy/gold lower-third-e asbe.</p>' +
       '<div class="pill-row">' +
-      [["marquee", "🟩 Marquee (Wicket lal)"], ["marquee-green", "🟩 Marquee (sob sobuj)"], ["centre", "🎯 Centre segment"]].map(function (x) {
+      [["marquee", "🟩 Marquee (sob sobuj)"], ["centre", "🎯 Centre segment"]].map(function (x) {
         return '<button class="pill' + (evStyle === x[0] ? " active" : "") + '" type="button" data-event-style="' + x[0] + '">' + x[1] + "</button>";
       }).join("") + "</div>" +
       '<div class="pill-row"><span style="font-weight:800;align-self:center">Duration:</span>' +
-      [3, 5, 8, 12].map(function (d) {
+      [3, 5, 8, 10, 15].map(function (d) {
         return '<button class="pill' + (num(st().eventDur) === d ? " active" : "") + '" type="button" data-event-dur="' + d + '">' + d + "s</button>";
       }).join("") + "</div>" +
       '<div class="btn-flex"><button class="ln-btn" type="button" data-test-ev="four">Test FOUR</button>' +
@@ -15047,6 +15690,125 @@
     };
   }
 
+  /* ---------- Director sheet (collected scenes, exact list) ---------- */
+  var DIRECTOR_CRICKET = [
+    ["intro", "🎬", "Match Intro"], ["tossResult", "🪙", "Toss Result"],
+    ["xi", "👥", "Team Lineup"], ["batterIntro", "🏏", "Batter Intro"],
+    ["nextBatter", "⏭️", "Next Batter"], ["bowlerIntro", "🔴", "Bowler Intro"],
+    ["battingCard", "📋", "Batting Card"], ["bowlingCard", "🎯", "Bowling Card"],
+    ["inningsBreak", "⏸️", "Innings Break"], ["summary", "📊", "Match Summary"],
+    ["resultAnnouncement", "🏆", "Result Announcement"],
+    ["potm", "⭐", "Player of the Match"], ["partnership", "🤝", "Partnership"],
+    ["fallWickets", "🔻", "Fall of Wickets"], ["topPerformers", "🌟", "Top Performers"],
+    ["pointsTable", "🏅", "Points Table"], ["sponsorStrip", "🏷️", "Sponsor / Info Strip"]
+  ];
+  var DIRECTOR_FOOTBALL = [
+    ["intro", "🎬", "Match Intro"], ["lineup", "👥", "Team Lineup"],
+    ["goalScorer", "⚽", "Goal Scorer"], ["sub", "🔁", "Substitution"],
+    ["yellowCard", "🟨", "Yellow Card"], ["redCard", "🟥", "Red Card"],
+    ["halftime", "⏸️", "Half Time"], ["fulltime", "🏁", "Full Time"],
+    ["summary", "📊", "Match Summary"], ["resultAnnouncement", "🏆", "Result Announcement"],
+    ["potm", "⭐", "Player of the Match"], ["topScorers", "👟", "Top Scorers"],
+    ["pointsTable", "🏅", "Points Table"], ["sponsorStrip", "🏷️", "Sponsor / Info Strip"]
+  ];
+  function directorScenes() {
+    return st().sport === "football" ? DIRECTOR_FOOTBALL : DIRECTOR_CRICKET;
+  }
+  function directorCurrent() {
+    return st().sport === "football"
+      ? (st().football.graphic || (st().football.matchup ? "matchup" : ""))
+      : (st().cricket.lower ? "lower:" + st().cricket.lower : st().cricket.graphic || "");
+  }
+  function triggerDirector(key) {
+    var m = activeMatch();
+    var points = null;
+    if (key === "pointsTable") {
+      var t = null;
+      app().tournaments.forEach(function (x) {
+        if (m && x.id === m.tournamentId) t = x;
+      });
+      if (!t) app().tournaments.forEach(function (x) {
+        if (!t && x.sport === st().sport) t = x;
+      });
+      if (t) points = { title: t.name, rows: leagueTable(t) };
+    }
+    save(function () {
+      var s = st();
+      if (!s.director) s.director = {};
+      s.director.scene = key; s.director.at = Date.now();
+      if (points) { s.director.pointsTitle = points.title; s.director.pointsRows = points.rows; }
+      if (s.sport === "football") {
+        s.football.graphic = key; s.football.matchup = false;
+      } else {
+        s.cricket.graphic = key; s.cricket.lower = "";
+        s.cricket.neededAutoAt = 0; s.cricket.milestoneAutoAt = 0;
+      }
+      logAct("🎬", "Director: " + key);
+    });
+    if (m) saveSnapshot();
+    refreshDirector();
+    toast("🎬 Director scene ON — OBS/preview-te dekhabe ✓");
+  }
+  function clearDirector() {
+    save(function () {
+      var s = st();
+      if (!s.director) s.director = {};
+      s.director.scene = ""; s.director.at = Date.now();
+      s.cricket.graphic = ""; s.cricket.lower = "";
+      s.cricket.neededAutoAt = 0; s.cricket.milestoneAutoAt = 0;
+      s.football.graphic = ""; s.football.matchup = false;
+    });
+    if (activeMatch()) saveSnapshot();
+    refreshDirector();
+    toast("✕ Director Clear — shudhu scorebar thakbe");
+  }
+  function directorSheetHTML() {
+    var cur = directorCurrent();
+    var sportLabel = st().sport === "football" ? "⚽ Football" : "🏏 Cricket";
+    return '<div class="dir-handle"></div>' +
+      "<h3>🎬 Director <span class=\"dir-live\">" + sportLabel + " • " +
+      directorScenes().length + " scenes</span></h3>" +
+      "<p>Scene tap korlei overlay / OBS-e uthbe. Abar tap ba Clear chaple neme jabe. " +
+      "Niche More Graphics-e ager sob graphic-o ache.</p>" +
+      '<div class="dir-grid">' +
+      directorScenes().map(function (sc) {
+        return '<button class="dir-btn' + (cur === sc[0] ? " on" : "") +
+          '" type="button" data-dir-scene="' + sc[0] + '" aria-pressed="' +
+          (cur === sc[0] ? "true" : "false") + '"><span class="d-ic">' + sc[1] +
+          "</span><span>" + esc(sc[2]) + "<small>" +
+          (cur === sc[0] ? "● ON screen-e ache" : "Tap kore ON korun") +
+          "</small></span></button>";
+      }).join("") +
+      '<button class="dir-btn dir-clear' + (!cur ? " on" : "") +
+      '" type="button" data-dir-clear="1">✕ Clear — sob graphic naman</button>' +
+      "</div>";
+  }
+  function injectDirector() {
+    document.querySelectorAll('[data-simple-panel="graphics"] .sect-body').forEach(function (body) {
+      var sheet = body.querySelector(".dir-sheet");
+      if (!sheet) {
+        sheet = document.createElement("div");
+        sheet.className = "dir-sheet";
+        body.insertBefore(sheet, body.firstChild);
+      }
+      var sig = st().sport + "|" + directorCurrent();
+      if (sheet._sig !== sig) {
+        sheet._sig = sig;
+        sheet.innerHTML = directorSheetHTML();
+        sheet.querySelectorAll("[data-dir-scene]").forEach(function (b) {
+          b.onclick = function () {
+            var key = b.getAttribute("data-dir-scene");
+            if (directorCurrent() === key) clearDirector();
+            else triggerDirector(key);
+          };
+        });
+        var clear = sheet.querySelector("[data-dir-clear]");
+        if (clear) clear.onclick = clearDirector;
+      }
+    });
+  }
+  function refreshDirector() { injectDirector(); }
+
   /* ---------- Studio ---------- */
   function ledLink() {
     var o = LN.links().overlay || "";
@@ -15084,6 +15846,26 @@
     lines.push("", "— Live Nexa");
     return lines.filter(function (x, i, arr) { return x || arr[i - 1]; }).join("\n");
   }
+  function studioPlayerPhotosHTML(m) {
+    var players = app().players.filter(function (pl) {
+      return pl.sport === m.sport &&
+        (pl.teamId === m.homeTeamId || pl.teamId === m.awayTeamId || !m.homeTeamId);
+    }).slice(0, 24);
+    if (!players.length) {
+      return '<div class="ln-card"><h3>📷 Player Photos</h3>' +
+        '<p style="color:var(--ln-muted);margin:0">Director player card-e photo dekhate Teams → Players theke player add kore photo din. Photo na thakle initials dekhabe.</p>' +
+        '<div class="btn-flex"><button class="ln-btn" type="button" id="studioGoPlayers">👥 Players-e jan</button></div></div>';
+    }
+    return '<div class="ln-card"><h3>📷 Player Photos</h3>' +
+      '<p style="color:var(--ln-muted);margin:0 0 10px">Batter/Bowler Intro, Player of the Match card-e ei photo dekhabe.</p>' +
+      players.map(function (pl) {
+        return '<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--ln-line)">' +
+          (pl.photo ? '<img class="avatar-img" style="width:44px;height:44px" src="' + esc(pl.photo) + '" alt="">'
+                    : '<span class="avatar-mono" style="width:44px;height:44px">' + esc(shortOf(pl.name).slice(0, 2)) + "</span>") +
+          '<b style="flex:1;min-width:0">' + esc(pl.name) + "</b>" +
+          '<label class="ln-btn" style="cursor:pointer">📷 Photo<input type="file" accept="image/*" data-player-photo="' + esc(pl.id) + '" style="display:none"></label></div>';
+      }).join("") + "</div>";
+  }
   function studioHTML() {
     var m = activeMatch();
     var links = LN.links();
@@ -15103,7 +15885,14 @@
       "<li>Background transparent thakbe — shudhu score/graphics dekhabe</li>" +
       "<li>Control theke score bodlale OBS-e sathe sathe update hobe</li></ol>" +
       '<div class="btn-flex"><button class="ln-btn" type="button" id="studioConnect">🔥 Save &amp; Connect (Firebase)</button>' +
-      '<button class="ln-btn" type="button" id="studioSetup">⚙️ Full SETUP khulun</button></div></div>' +
+      '<button class="ln-btn" type="button" id="studioOverlayOpen">👁️ Overlay Preview / Open</button>' +
+      '<button class="ln-btn" type="button" id="studioSetup">⚙️ Full SETUP khulun</button></div>' +
+      (/^https?:/.test(links.overlay)
+        ? '<div style="margin-top:12px;border-radius:14px;overflow:hidden;background:#0b1e3a;aspect-ratio:16/9">' +
+          '<iframe title="Overlay preview" src="' + esc(links.overlay) + '" style="width:100%;height:100%;border:0" loading="lazy"></iframe></div>' +
+          '<p style="color:var(--ln-muted);font-size:.85rem">Live preview — Director scene / score bodlale ekhane-o bodlabe. OBS-e Width 1920, Height 1080.</p>'
+        : '<p style="color:var(--ln-muted);font-size:.88rem">Preview match screen-er uporei ache. Live link hole ekhane overlay preview-o dekhabe.</p>') +
+      "</div>" +
       '<div class="ln-card"><h3>🖥️ LED Screen Output</h3>' +
       '<p style="color:var(--ln-muted);margin:0">Boro stadium scoreboard — LED screen / projector-e khulun.</p>' +
       '<div class="studio-link"><input id="studioLed" readonly value="' + esc(ledLink()) + '">' +
@@ -15113,20 +15902,50 @@
       '<div class="studio-link"><input id="studioControl" readonly value="' + esc(links.control) + '">' +
       '<button class="ln-btn primary" type="button" data-copy-input="studioControl">Copy</button></div>' +
       '<p style="color:var(--ln-muted);font-size:.88rem">⚠️ Room shoho link kauke diben na — ota diye onno keu score bodlate parbe.</p></div>' +
-      '<div class="ln-card"><h3>🎨 Theme (sob UNLOCKED)</h3>' +
-      '<label class="ln-field">Theme select korun<select id="studioThemeSel">' +
-      THEMES.map(function (t) {
-        return '<option value="' + t.id + '"' + (m.themeId === t.id ? " selected" : "") + ">" +
-          (t.sport === "cricket" ? "🏏 " : "⚽ ") + esc(t.name) + "</option>";
-      }).join("") + "</select></label>" +
+      '<div class="ln-card"><h3>🎨 Theme Library (sob UNLOCKED)</h3>' +
+      '<p style="color:var(--ln-muted);margin:0 0 10px">Scorebar, Director card, event graphics — sob jaygay theme lagbe.</p>' +
+      '<div class="theme-grid">' +
+      THEMES.filter(function (t) { return t.sport === m.sport; }).map(function (t) {
+        var cur = (st().skin && st().skin.id) || m.themeId;
+        return '<button class="theme-card' + (cur === t.id ? " sel" : "") + '" type="button" data-studio-theme="' + t.id + '">' +
+          '<span class="theme-prev" style="background:linear-gradient(135deg,' + t.bg + "," + t.bg2 + ')">' +
+          '<span class="tp-bar" style="background:' + t.bar + ";color:" + t.barFg + '">' +
+          (t.sport === "cricket" ? "TEAM 120/4" : "HOM 2–1 AWY") +
+          '<span style="margin-left:auto;color:' + t.accent + '">● LIVE</span></span></span>' +
+          '<span class="th-body"><b>' + esc(t.name) + ' <span class="free-badge">UNLOCKED</span></b>' +
+          "<small>" + esc(t.desc) + "</small></span></button>";
+      }).join("") + "</div>" +
+      '<p style="font-weight:800;margin:14px 0 6px">🎉 Event animation (FOUR / SIX / WICKET / GOAL)</p>' +
       '<div class="pill-row">' +
-      [["marquee", "🟩 Marquee"], ["marquee-green", "🟩 Sob sobuj"], ["centre", "🎯 Centre"]].map(function (x) {
+      [["marquee", "🟩 Marquee (sob sobuj)"], ["centre", "🎯 Centre segment"]].map(function (x) {
         return '<button class="pill' + ((st().eventStyle || "marquee") === x[0] ? " active" : "") + '" type="button" data-event-style="' + x[0] + '">' + x[1] + "</button>";
+      }).join("") + "</div>" +
+      '<div class="pill-row"><span style="font-weight:800;align-self:center">Duration:</span>' +
+      [3, 5, 8, 10, 15].map(function (d) {
+        return '<button class="pill' + (num(st().eventDur) === d ? " active" : "") + '" type="button" data-event-dur="' + d + '">' + d + "s</button>";
       }).join("") + "</div></div>" +
       '<div class="ln-card"><h3>🏷️ Sponsor / Brand logo</h3>' +
       (st().brandLogo ? '<img class="crest" src="' + esc(st().brandLogo) + '" alt="Sponsor logo">' : '<p style="color:var(--ln-muted)">Logo nai — upload korle scorebug-e dekhabe.</p>') +
       '<label class="ln-field">Logo upload<input type="file" accept="image/*" id="studioSponsor"></label>' +
       (st().brandLogo ? '<button class="ln-btn danger" type="button" id="studioSponsorClear">Logo muche din</button>' : "") + "</div>" +
+      '<div class="ln-card"><h3>🏷️ Sponsor / Info Strip</h3>' +
+      '<label class="ln-field">Sponsor text<input id="studioSponsorText" maxlength="120" placeholder="Sponsor / brand naam" value="' + esc((st().director || {}).sponsorText || "") + '"></label>' +
+      '<label class="ln-field">Info strip text<input id="studioInfoText" maxlength="120" placeholder="Tournament • Venue • Live info" value="' + esc((st().director || {}).infoText || "") + '"></label>' +
+      '<div class="btn-flex"><button class="ln-btn primary" type="button" id="studioInfoSave">✅ Save strip text</button>' +
+      '<button class="ln-btn" type="button" id="studioInfoShow">🏷️ Strip screen-e dekhan</button></div></div>' +
+      (m.sport === "football"
+        ? '<div class="ln-card"><h3>📍 Football Scorebug Position (X / Y %)</h3>' +
+          '<p style="color:var(--ln-muted);margin:0 0 8px">Default X 5, Y 5 (upore bame). Number bosiye Apply chapen.</p>' +
+          '<div class="ln-grid2"><label class="ln-field">X % (bam theke)<input id="studioBugX" type="number" min="0" max="80" step="1" value="' + num(st().football.bugX === undefined ? 5 : st().football.bugX) + '"></label>' +
+          '<label class="ln-field">Y % (upor theke)<input id="studioBugY" type="number" min="0" max="85" step="1" value="' + num(st().football.bugY === undefined ? 5 : st().football.bugY) + '"></label></div>' +
+          '<div class="btn-flex"><button class="ln-btn primary" type="button" id="studioBugApply">✅ Position Apply</button>' +
+          '<button class="ln-btn" type="button" id="studioBugReset">↺ Default 5 / 5</button></div>' +
+          '<div class="ln-grid2" style="margin-top:10px"><label class="ln-field">' + esc(m.homeName) + ' colour<input id="studioHomeColor" type="color" value="' + esc(st().football.homeColor || "#1565c0") + '"></label>' +
+          '<label class="ln-field">' + esc(m.awayName) + ' colour<input id="studioAwayColor" type="color" value="' + esc(st().football.awayColor || "#c62828") + '"></label></div></div>'
+        : '<div class="ln-card"><h3>🎨 Team Colours</h3><div class="ln-grid2">' +
+          '<label class="ln-field">' + esc(m.homeName) + ' colour<input id="studioHomeColor" type="color" value="' + esc(st().cricket.teamAColor || "#1565c0") + '"></label>' +
+          '<label class="ln-field">' + esc(m.awayName) + ' colour<input id="studioAwayColor" type="color" value="' + esc(st().cricket.teamBColor || "#c62828") + '"></label></div></div>') +
+      studioPlayerPhotosHTML(m) +
       '<div class="ln-card"><h3>📋 Share scorecard</h3>' +
       '<textarea id="studioScorecard" rows="9" readonly style="width:100%;background:#f8fafc;border:1.5px solid var(--ln-line);border-radius:12px;padding:11px">' +
       esc(scorecardText(m)) + "</textarea>" +
@@ -15161,6 +15980,77 @@
     };
     var themeSel = $("studioThemeSel");
     if (themeSel) themeSel.onchange = function () { applyTheme(themeSel.value); page = "studio"; renderPage(); };
+    document.querySelectorAll("[data-studio-theme]").forEach(function (b) {
+      b.onclick = function () { applyTheme(b.getAttribute("data-studio-theme")); page = "studio"; renderPage(); };
+    });
+    var ovOpen = $("studioOverlayOpen");
+    if (ovOpen) ovOpen.onclick = function () {
+      var link = LN.links().overlay;
+      if (/^https?:/.test(link)) window.open(link, "_blank");
+      else toast("Live link ekhono nai — Save & Connect / hosting hole preview khulbe");
+    };
+    var infoSave = $("studioInfoSave");
+    if (infoSave) infoSave.onclick = function () {
+      save(function () {
+        if (!st().director) st().director = {};
+        st().director.sponsorText = $("studioSponsorText").value.trim();
+        st().director.infoText = $("studioInfoText").value.trim();
+      });
+      saveSnapshot(); toast("Sponsor / Info strip save hoyeche ✓");
+    };
+    var infoShow = $("studioInfoShow");
+    if (infoShow) infoShow.onclick = function () {
+      if (infoSave) infoSave.onclick();
+      triggerDirector("sponsorStrip");
+    };
+    var bugApply = $("studioBugApply");
+    if (bugApply) bugApply.onclick = function () {
+      save(function () {
+        st().football.bugX = Math.max(0, Math.min(80, num($("studioBugX").value)));
+        st().football.bugY = Math.max(0, Math.min(85, num($("studioBugY").value)));
+      });
+      saveSnapshot(); toast("Scorebug position X " + st().football.bugX + "%, Y " + st().football.bugY + "% ✓");
+    };
+    var bugReset = $("studioBugReset");
+    if (bugReset) bugReset.onclick = function () {
+      save(function () { st().football.bugX = 5; st().football.bugY = 5; });
+      saveSnapshot(); renderPage(); toast("Scorebug default 5 / 5 ✓");
+    };
+    [["studioHomeColor", "home"], ["studioAwayColor", "away"]].forEach(function (pair) {
+      var inp = $(pair[0]);
+      if (!inp) return;
+      inp.onchange = function () {
+        save(function () {
+          var s = st(), m2 = activeMatch();
+          if (s.sport === "football") {
+            if (pair[1] === "home") s.football.homeColor = inp.value; else s.football.awayColor = inp.value;
+          } else {
+            if (pair[1] === "home") s.cricket.teamAColor = inp.value; else s.cricket.teamBColor = inp.value;
+          }
+          if (m2) { if (pair[1] === "home") m2.homeColor = inp.value; else m2.awayColor = inp.value; }
+        });
+        saveSnapshot(); toast("Team colour update ✓");
+      };
+    });
+    var goPlayers = $("studioGoPlayers");
+    if (goPlayers) goPlayers.onclick = function () { go("players"); };
+    document.querySelectorAll("[data-player-photo]").forEach(function (inp) {
+      inp.onchange = function () {
+        var pid = inp.getAttribute("data-player-photo");
+        readImage(inp.files[0], function (url) {
+          save(function () {
+            app().players.forEach(function (pl) { if (pl.id === pid) pl.photo = url; });
+            var pl2 = app().players.filter(function (x) { return x.id === pid; })[0];
+            if (pl2) {
+              [st().football.homePlayers, st().football.awayPlayers].forEach(function (arr) {
+                (arr || []).forEach(function (x) { if (x.name === pl2.name) x.photo = url; });
+              });
+            }
+          });
+          saveSnapshot(); renderPage(); toast("Player photo save hoyeche ✓");
+        });
+      };
+    });
     bindEventStyleControls(document);
     $("studioSponsor").onchange = function () {
       readImage(this.files[0], function (url) {
@@ -15360,11 +16250,10 @@
         }).join("") + "</select></label>" +
         '<p class="sect-hint">Scorebar, Director card, event graphics — sob jaygay theme lagbe. Event: ' +
         '<select class="event-style-sel" style="width:auto;display:inline-block;padding:6px 8px">' +
-        '<option value="marquee">🟩 Marquee (Wicket lal)</option>' +
-        '<option value="marquee-green">🟩 Marquee (sob sobuj)</option>' +
-        '<option value="centre">🎯 Centre segment</option></select> ' +
+        '<option value="marquee">🟩 Marquee (sob sobuj)</option>' +
+                '<option value="centre">🎯 Centre segment</option></select> ' +
         '<select class="event-dur-sel" style="width:auto;display:inline-block;padding:6px 8px">' +
-        [3,5,8,12].map(function (d) { return '<option value="' + d + '">' + d + "s</option>"; }).join("") +
+        [3,5,8,10,15].map(function (d) { return '<option value="' + d + '">' + d + "s</option>"; }).join("") +
         "</select></p>";
       body.insertBefore(card, body.firstChild);
       var sel = card.querySelector(".theme-pick-sel");
@@ -15523,6 +16412,7 @@
     fillScorerPickers();
     refreshExtrasUI();
     injectThemePicker();
+    injectDirector();
   }
 
   /* ---------- seed + init + live refresh ---------- */
@@ -15567,6 +16457,7 @@
         updateMatchBar();
       }
       refreshExtrasUI();
+      injectDirector();
     } else if (m) {
       /* score changed while on shell pages (e.g. another device) */
       document.querySelectorAll('[data-match-score="' + m.id + '"]').forEach(function (el) {
